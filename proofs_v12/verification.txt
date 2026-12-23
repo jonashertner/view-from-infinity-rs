@@ -1,0 +1,359 @@
+koala_v11.zip 7381a37570c4d0101b74551e788078762c039788eae628d3a03fd06493e4d577
+Integrity and exact source audit OK
+Replaying pinned v10 including controls 1-6
+Verified computation flags.py
+Verified computation weighted.py
+Verified computation prices.py
+Verified computation mixed.py
+Verified computation sweep.py
+Verified computation upper.py
+Verified computation polar.py
+Verified computation pivot.py
+Verified computation enhance.py
+Verified computation octhigh.py
+Verified computation octlow.py
+Verified computation chart.py
+Verified computation nonic.py
+Verified computation received.py
+Verified computation wronskian.py
+Verified computation nine.py
+Verified computation deficit.py
+Verified computation lowtop.py
+Verified computation tables.py
+Compared two tables and verification.txt
+EXACT_DIFF_ZERO
+flow.py
+Chart increments, cone masses, incidence and length-two inequalities OK
+Weight four determinant, resonant critical orders and polynomial family OK
+Thick curve and moving value controls OK
+Weight, largest degree, first failing estimate 4 20 283574894088768990
+Weight, largest degree, first failing estimate 5 10 282948489802951655
+Flow A, b9 r4, b9 r5, b10 r5, b20 r4, b30 r4 178808 103722859413663743 216090020627195307 249582905873846594 268587643963551393 418478296089337781
+Whole jet family b30 price and slack 55269014167399568 214379983900752161
+Flow A, b9 r4, b9 r5, b10 r5, b20 r4, b30 r4 178779 103723038554853970 216090199768385534 249583192617943758 268588697967186410 418480134943407521
+Whole jet family b30 price and slack 55270853021469308 214378145046682421
+Flow A, b9 r4, b9 r5, b10 r5, b20 r4, b30 r4 178759 103723162151303657 216090323364835221 249583390453809055 268589425165141737 418481403640094359
+Whole jet family b30 price and slack 55272121718156146 214376876349995583
+Flow A, b9 r4, b9 r5, b10 r5, b20 r4, b30 r4 178740 103723279606362316 216090440819893880 249583578459396774 268590116229316445 418482609296439269
+Whole jet family b30 price and slack 55273327374501056 214375670693650673
+Flow A, b9 r4, b9 r5, b10 r5, b20 r4, b30 r4 178469 103724958971869700 216092120185401264 249586266552211443 268599997024164454 418499847699813839
+Whole jet family b30 price and slack 55290565777875626 214358432290276103
+FLOW_EXACT_OK
+families.py
+Full jet induction, multiplicity cost and characteristic bounds OK
+A, proper positive and singular, isolated allowance, full chart 178808 27712710940447328 241936287127704401 55269014167399568
+A, proper positive and singular, isolated allowance, full chart 178779 27714549794517068 241934448273634661 55270853021469308
+A, proper positive and singular, isolated allowance, full chart 178759 27715818491203906 241933179576947823 55272121718156146
+A, proper positive and singular, isolated allowance, full chart 178740 27717024147548816 241931973920602913 55273327374501056
+A, proper positive and singular, isolated allowance, full chart 178469 27734262550923386 241914735517228343 55290565777875626
+FAMILIES_OK
+rank12.py
+PAIRED_CONTROLS_OK
+Paired bound, slack 54438482075537103 215210515992614626
+H c R, correction, capped limit 3 4 7 163346588 1608849
+H c R, correction, capped limit 4 4 7 163346588 1609851
+H c R, correction, capped limit 5 4 7 163346588 1610906
+H c R, correction, capped limit 6 4 7 163346588 1612017
+H c R, correction, capped limit 2 4 6 105421879 1638196
+H c R, correction, capped limit 3 4 6 105421879 1639191
+H c R, correction, capped limit 4 4 6 105421879 1640240
+H c R, correction, capped limit 5 4 6 105421879 1641343
+H c R, correction, capped limit 6 4 6 105421879 1642502
+H c R, correction, capped limit 2 3 5 64686355 1663394
+H c R, correction, capped limit 3 3 5 57019989 1667100
+H c R, correction, capped limit 4 3 5 57019989 1668199
+H c R, correction, capped limit 5 3 5 57019989 1669353
+H c R, correction, capped limit 3 2 5 57019989 1668194
+H c R, correction, capped limit 4 2 5 57019989 1669296
+H c R, correction, capped limit 5 2 5 57019989 1670454
+PAIRED_RANK_OK
+rankplus.py
+Corrections 20398264067 2630848241088
+Cutoff 1679482 cost 243622686975893576
+RANKPLUS_OK
+quadratic.py
+Small degree cap 0 0 1259261
+Small degree cap 0 1 1370828
+Small degree cap 0 2 1482394
+Small degree cap 0 3 1550129
+Polar cuts 0 4 [1588268, 1548992, 1548991, 1588272, 1548991, 1619064]
+Polar cuts 0 4 [1612601, 1588266, 1588267, 1588266, 1508866, 1612601, 1548990, 1552415]
+Final polar cap 0 4 1588264
+Polar cuts 0 5 [1588270, 1548991, 1603666]
+Polar cuts 0 5 [1508866, 1552415]
+Polar cuts 0 5 [1516562, 1595964]
+Coefficient orders verified 0 5
+Polar cuts 0 6 [1580571, 1580570, 1588268, 1453350, 1588268, 1595967, 1468746]
+Polar cuts 0 6 [1516562, 1580569, 1603660, 1588267]
+Coefficient orders verified 0 6
+Small degree cap 1 0 1259261
+Small degree cap 1 1 1370828
+Small degree cap 1 2 1482394
+Small degree cap 1 3 1550129
+Polar cuts 1 4 [1588268, 1548992, 1548991, 1588272, 1548991, 1619064]
+Polar cuts 1 4 [1612601, 1588266, 1588267, 1588266, 1508866, 1612601, 1548990, 1552415]
+Final polar cap 1 4 1588264
+Polar cuts 1 5 [1588270, 1548991, 1603666]
+Polar cuts 1 5 [1508866, 1552415]
+Polar cuts 1 5 [1516562, 1595964]
+Coefficient orders verified 1 5
+Polar cuts 1 6 [1580571, 1580570, 1588268, 1453350, 1588268, 1588266, 1468746]
+Polar cuts 1 6 [1516562, 1580569, 1603660, 1588267]
+Coefficient orders verified 1 6
+Small degree cap 2 0 1206590
+Small degree cap 2 1 1290265
+Small degree cap 2 2 1373940
+Small degree cap 2 3 1457615
+Small degree cap 2 4 1541290
+Small degree cap 2 5 1624965
+Small degree cap 2 6 1624965
+Coefficient orders verified 2 7
+Degree pattern profiles cap 5 ((1, 1), (2, 2)) 289 1527538
+Degree pattern profiles cap 5 ((1, 1), (1, 4)) 137 1566915
+Degree pattern profiles cap 5 ((2, 1), (1, 3)) 286 1588690
+Degree pattern profiles cap 5 ((3, 1), (1, 2)) 507 1610619
+Degree pattern profiles cap 5 ((5, 1),) 556 1582163
+Degree pattern profiles cap 5 ((1, 2), (1, 3)) 141 1547280
+Degree pattern profiles cap 5 ((1, 5),) 66 1598499
+Degree pattern profiles cap 6 ((1, 1), (1, 2), (1, 3)) 301 1461044
+Degree pattern profiles cap 6 ((1, 1), (1, 5)) 142 1515670
+Degree pattern profiles cap 6 ((2, 1), (2, 2)) 624 1524653
+Degree pattern profiles cap 6 ((2, 1), (1, 4)) 297 1595651
+Degree pattern profiles cap 6 ((3, 1), (1, 3)) 533 1620042
+Degree pattern profiles cap 6 ((4, 1), (1, 2)) 842 1596533
+Degree pattern profiles cap 6 ((6, 1),) 805 1584642
+Degree pattern profiles cap 6 ((1, 2), (1, 4)) 146 1496035
+Degree pattern profiles cap 6 ((3, 2),) 263 1520805
+Degree pattern profiles cap 6 ((2, 3),) 149 1455909
+Degree pattern profiles cap 6 ((1, 6),) 67 1491471
+Degree pattern profiles cap 7 ((1, 1), (1, 2), (1, 4)) 222 1409799
+Degree pattern profiles cap 7 ((1, 1), (3, 2)) 400 1520805
+Degree pattern profiles cap 7 ((1, 1), (2, 3)) 226 1389736
+Degree pattern profiles cap 7 ((1, 1), (1, 6)) 102 1490048
+Degree pattern profiles cap 7 ((2, 1), (1, 2), (1, 3)) 460 1537023
+Degree pattern profiles cap 7 ((2, 1), (1, 5)) 216 1599348
+Degree pattern profiles cap 7 ((3, 1), (2, 2)) 820 1580572
+Degree pattern profiles cap 7 ((3, 1), (1, 4)) 391 1617719
+Degree pattern profiles cap 7 ((4, 1), (1, 3)) 625 1588268
+Degree pattern profiles cap 7 ((5, 1), (1, 2)) 911 1588905
+Degree pattern profiles cap 7 ((7, 1),) 786 1589033
+Degree pattern profiles cap 7 ((1, 2), (1, 5)) 107 1449925
+Degree pattern profiles cap 7 ((2, 2), (1, 3)) 228 1449925
+Degree pattern profiles cap 7 ((1, 3), (1, 4)) 109 1409799
+Degree pattern profiles cap 7 ((1, 7),) 48 1530173
+Largest resultant bound and slack 1620042 9958
+linear.py
+Linear raw H0 rounds limit and ceilings 0 13 1598599 [((0, 0, 0), 9), ((0, 0, 1), 7), ((0, 1, 0), 7), ((0, 1, 1), 6), ((0, 2, 0), 6), ((1, 0, 0), 7), ((1, 0, 1), 6), ((1, 1, 0), 6), ((1, 2, 0), 4), ((2, 0, 0), 6), ((2, 0, 1), 5), ((2, 1, 0), 5), ((3, 0, 0), 5), ((3, 1, 0), 3), ((4, 0, 0), 3), ((5, 0, 0), 1)]
+Linear raw H0 rounds limit and ceilings 1 13 1598599 [((0, 0, 0), 9), ((0, 0, 1), 8), ((0, 1, 0), 8), ((0, 1, 1), 6), ((0, 2, 0), 6), ((1, 0, 0), 8), ((1, 0, 1), 6), ((1, 1, 0), 6), ((1, 2, 0), 4), ((2, 0, 0), 6), ((2, 0, 1), 5), ((2, 1, 0), 5), ((3, 0, 0), 5), ((3, 1, 0), 3), ((4, 0, 0), 3), ((5, 0, 0), 1)]
+Linear raw H0 rounds limit and ceilings 2 13 1598599 [((0, 0, 0), 9), ((0, 0, 1), 8), ((0, 1, 0), 8), ((0, 1, 1), 7), ((0, 2, 0), 7), ((1, 0, 0), 8), ((1, 0, 1), 7), ((1, 1, 0), 7), ((1, 2, 0), 4), ((2, 0, 0), 7), ((2, 0, 1), 4), ((2, 1, 0), 4), ((3, 0, 0), 4), ((3, 1, 0), 3), ((4, 0, 0), 3), ((5, 0, 0), 0)]
+Corrected sextic orders and Sylvester valuations [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0], [2, 1, 0, 0, 0, 0, 0], [2, 1, 1, 0, 0, 0, 0], [3, 2, 1, 1, 0, 0, 0], [4, 3, 2, 1, 1, 0, 0], [5, 4, 3, 2, 1, 1, 0]] [0, 0, 0, 2, 3, 7, 13, 21]
+Corrected sextic repeated affine factor excluded 1658001 218605 1617313
+Linear H0, polar, cost 0 0 1588266
+Linear H0, polar, cost 1 0 1588266
+Linear H0, polar, cost 2 0 1580565
+Linear H0, polar, cost 2 1 1664240
+Linear H0, polar, cost 2 2 1668513
+Linear H0=2 adaptive (((0, 1, 1), 1, 1), ((1, 2, 0), 0, 1), ((2, 0, 1), 0, 1)) 751 18 [34224531154927, 35876715648239, 37610377485408]
+Linear H0=2 adaptive (((0, 1, 1), 2, 1), ((3, 1, 0), 0, -1)) 742 21 [8640945857155, 9241038885603, 9870684483392]
+Linear small degree adaptive 0 [3516401442067, 5005182027635, 6567707453568]
+Linear small degree adaptive 2 [3516401442067, 5005182027635, 6567707453568]
+H=2 small degree 0 0 1346641
+H=2 small degree 0 1 1385343
+H=2 small degree 0 2 1453077
+H=2 small degree 0 3 1535328
+H=2 small degree 0 4 1612174
+H=2 small degree 0 5 1650164
+H=2 small degree 2 0 1346641
+H=2 small degree 2 1 1333813
+H=2 small degree 2 2 1417488
+H=2 small degree 2 3 1501163
+H=2 small degree 2 4 1584838
+H=2 small degree 2 5 1580565
+F degree and G5 cap 4 1580570
+Degree pattern profiles cap 4 ((1, 1), (1, 3)) 137 1643784
+Degree pattern profiles cap 4 ((2, 1), (1, 2)) 281 1641645
+Degree pattern profiles cap 4 ((4, 1),) 377 1652588
+Degree pattern profiles cap 4 ((2, 2),) 139 1601457
+F degree and G5 cap 5 1580570
+LINEAR_NONIC_OK
+ewres.py
+EW trace controls OK
+EW h d H polar max remainder 0 5 2 None 1595959 []
+EW h d H polar max remainder 0 6 2 None 1630101 []
+EW h d H polar max remainder 0 6 5 (((2, 0, 1), 5, 1),) 1660536 []
+EW h d H polar max remainder 0 6 5 None 1660838 []
+EW h d H polar max remainder 0 5 5 (((5, 0, 0), 1, 1),) 1656026 []
+EW h d H polar max remainder 0 5 5 (((0, 1, 1), 5, 1), ((2, 0, 1), 4, 1), ((3, 1, 0), 3, -1)) 1643707 []
+EW h d H polar max remainder 0 5 5 (((1, 2, 0), 3, 3), ((3, 1, 0), 2, 8)) 1662633 []
+EW h d H polar max remainder 0 5 5 (((1, 2, 0), 2, 1), ((3, 1, 0), 1, 4), ((5, 0, 0), 0, 10)) 1647555 []
+EW h d H polar max remainder 0 5 5 None 1724620 [((2, 1), (1, 3)), ((3, 1), (1, 2)), ((5, 1),)]
+EW squarefree H<=4 0 1665825
+EW squarefree H=5 polar 0 (((0, 1, 1), 4, 12), ((2, 0, 1), 3, 15), ((3, 1, 0), 2, -20)) 1675435
+EW squarefree H=5 polar 0 (((0, 1, 1), 3, 3), ((2, 0, 1), 2, 5), ((3, 1, 0), 1, -10), ((5, 0, 0), 0, -32)) 1595962
+EW squarefree H=5 polar 0 (((0, 1, 1), 2, 10), ((1, 2, 0), 1, 16), ((2, 0, 1), 1, 25), ((3, 1, 0), 0, 28)) 1667267
+EW trace caps 0 (1595962, 1667272, 1679481)
+EW h d H polar max remainder 1 5 2 None 1595959 []
+EW h d H polar max remainder 1 6 2 None 1630101 []
+EW h d H polar max remainder 1 6 5 (((2, 0, 1), 5, 1),) 1660536 []
+EW h d H polar max remainder 1 6 5 None 1660838 []
+EW h d H polar max remainder 1 5 5 (((5, 0, 0), 1, 1),) 1656026 []
+EW h d H polar max remainder 1 5 5 (((0, 1, 1), 5, 1), ((2, 0, 1), 4, 1), ((3, 1, 0), 3, -1)) 1643707 []
+EW h d H polar max remainder 1 5 5 (((1, 2, 0), 3, 3), ((3, 1, 0), 2, 8)) 1662633 []
+EW h d H polar max remainder 1 5 5 (((1, 2, 0), 2, 1), ((3, 1, 0), 1, 4), ((5, 0, 0), 0, 10)) 1647555 []
+EW h d H polar max remainder 1 5 5 None 1724620 [((2, 1), (1, 3)), ((3, 1), (1, 2)), ((5, 1),)]
+EW squarefree H<=4 1 1665825
+EW squarefree H=5 polar 1 (((0, 1, 1), 4, 12), ((2, 0, 1), 3, 15), ((3, 1, 0), 2, -20)) 1675435
+EW squarefree H=5 polar 1 (((0, 1, 1), 3, 3), ((2, 0, 1), 2, 5), ((3, 1, 0), 1, -10), ((5, 0, 0), 0, -32)) 1595962
+EW squarefree H=5 polar 1 (((0, 1, 1), 2, 10), ((1, 2, 0), 1, 16), ((2, 0, 1), 1, 25), ((3, 1, 0), 0, 28)) 1667267
+EW trace caps 1 (1595962, 1667272, 1679481)
+EW h d H polar max remainder 2 5 2 None 1595959 []
+EW h d H polar max remainder 2 6 2 None 1630101 []
+pure.py
+Physical rows 4 0 OK
+Physical rows 4 1 OK
+Physical rows 5 0 OK
+Physical rows 5 1 OK
+Nonic corrections 679 56604695 1381144376
+Nonic corrections 709 59199191 1363663763
+Nonic corrections 741 63636931 1326931121
+Nonic corrections 765 67970967 1281593024
+Residual degree, equal mean, H, rows, dimension slack at least 0 1 3 66 53498736056436
+Residual degree, equal mean, H, rows, dimension slack at least 0 1 4 66 55366608684564
+Residual degree, equal mean, H, rows, dimension slack at least 0 1 5 66 57326107735196
+Residual degree, equal mean, H, rows, dimension slack at least 2 0 3 83 55694980426530
+Residual degree, equal mean, H, rows, dimension slack at least 2 0 4 83 56424518030898
+Residual degree, equal mean, H, rows, dimension slack at least 2 0 5 83 57190130398557
+Residual degree, equal mean, H, rows, dimension slack at least 2 1 3 76 6410312455229
+Residual degree, equal mean, H, rows, dimension slack at least 2 1 4 76 7933275672445
+Residual degree, equal mean, H, rows, dimension slack at least 2 1 5 76 9531601529924
+Residual degree, equal mean, H, rows, dimension slack at least 3 0 3 89 6000357845880
+Residual degree, equal mean, H, rows, dimension slack at least 3 0 4 89 6915064528518
+Residual degree, equal mean, H, rows, dimension slack at least 3 0 5 89 7875750778006
+Residual degree, equal mean, H, rows, dimension slack at least 3 1 3 83 5885609662363
+Residual degree, equal mean, H, rows, dimension slack at least 3 1 4 83 6762438613366
+Residual degree, equal mean, H, rows, dimension slack at least 3 1 5 83 7683341583205
+REPEATED_ROOT_OK
+tables.py
+cb A k 7065 178808 134920
+all_5 239354716177746836 slack 30294281890404893
+quadratic_or_cubicW6 18855333625575169 slack 250793664442576560
+all_6 196857553914723081 slack 72791444153428648
+all_7 267972729882497538 slack 1676268185654191
+all_8 259579612549543056 slack 10069385518608673
+g1_8 190356421911557243 slack 79292576156594486
+b8_W2 74179305060691099 slack 195469693007460630
+b8_W3 49394443288088343 slack 220254554780063386
+g1_9 222266539098913509 slack 47382458969238220
+all_9 242699799839826354 slack 26949198228325375
+b9_W2 86943581331064158 slack 182705416737087571
+r4_20 268587643963551393 slack 1061354104600336
+r4_21 283561670881505745 slack -13912672813354016
+r4_30 418478296089337781 slack -148829298021186052
+r5_noEW_10 249582905873846594 slack 20066092194305135
+jetfamily_30 55269014167399568 slack 214379983900752161
+proper_nonisolated_30 27712710940447328 slack 241936287127704401
+b9_W3 72668116207963739 slack 196980881860187990
+b10_W3 102028091457810554 slack 167620906610341175
+b11_W3 246484638634858610 slack 23164359433293119
+site_test_30 214754417980079464 slack 54894580088072265
+r3_30 231341215576977725 slack 38307782491174004
+all_30 2323167760674330240698 slack -2322898111676262088969
+cb A k 7068 178779 134920
+all_5 239469583469268953 slack 30179414598882776
+quadratic_or_cubicW6 18861451223487925 slack 250787546844663804
+all_6 196950307556795163 slack 72698690511356566
+all_7 268102810099705105 slack 1546187968446624
+all_8 259705902197665860 slack 9943095870485869
+g1_8 190418182900746832 slack 79230815167404897
+b8_W2 74203372476866891 slack 195445625591284838
+b8_W3 49410469275606014 slack 220238528792545715
+g1_9 222338653300010364 slack 47310344768141365
+all_9 242778543596093150 slack 26870454472058579
+b9_W2 86971790106313570 slack 182677207961838159
+r4_20 268588697967186410 slack 1060300100965319
+r4_21 283562799128906007 slack -13913801060754278
+r4_30 418480134943407521 slack -148831136875255792
+r5_noEW_10 249583192617943758 slack 20065805450207971
+jetfamily_30 55270853021469308 slack 214378145046682421
+proper_nonisolated_30 27714549794517068 slack 241934448273634661
+b9_W3 72691693319926014 slack 196957304748225715
+b10_W3 102061194390101609 slack 167587803678050120
+b11_W3 246564610378644295 slack 23084387689507434
+site_test_30 214824094875430005 slack 54824903192721724
+r3_30 231416274045595283 slack 38232724022556446
+all_30 2324298476351220604070 slack -2324028827353152452341
+cb A k 7070 178759 134920
+all_5 239548845418135883 slack 30100152650015846
+quadratic_or_cubicW6 18865671991374633 slack 250783326076777096
+all_6 197014310080710623 slack 72634687987441106
+all_7 268192569716766959 slack 1456428351384770
+all_8 259793046251480270 slack 9855951816671459
+g1_8 190460794200727730 slack 79188203867423999
+b8_W2 74219977520016098 slack 195429020548135631
+b8_W3 49421526225479471 slack 220227471842672258
+g1_9 222388407682123432 slack 47260590386028297
+all_9 242832871965245501 slack 26816126102906228
+b9_W2 86991252433585475 slack 182657745634566254
+r4_20 268589425165141737 slack 1059572903009992
+r4_21 283563577550512266 slack -13914579482360537
+r4_30 418481403640094359 slack -148832405571942630
+r5_noEW_10 249583390453809055 slack 20065607614342674
+jetfamily_30 55272121718156146 slack 214376876349995583
+proper_nonisolated_30 27715818491203906 slack 241933179576947823
+b9_W3 72707960083196621 slack 196941037984955108
+b10_W3 102084033385988934 slack 167564964682162795
+b11_W3 246619785983976384 slack 23029212084175345
+site_test_30 214872167665850847 slack 54776830402300882
+r3_30 231468059791975205 slack 38180938276176524
+all_30 2325078707828483917023 slack -2324809058830415765294
+cb A k 7072 178740 134920
+all_5 239624176899539115 slack 30024821168612614
+quadratic_or_cubicW6 18869683033286500 slack 250779315034865229
+all_6 197075138577172283 slack 72573859490979446
+all_7 268277878519087180 slack 1371119549064549
+all_8 259875869226382321 slack 9773128841769408
+g1_8 190501288185407827 slack 79147709882743902
+b8_W2 74235757474234752 slack 195413240593916977
+b8_W3 49432033765943727 slack 220216964302208002
+g1_9 222435689815922613 slack 47213308252229116
+all_9 242884500808982627 slack 26764497259169102
+b9_W2 87009747696174034 slack 182639250371977695
+r4_20 268590116229316445 slack 1058881838835284
+r4_21 283564317293082999 slack -13915319224931270
+r4_30 418482609296439269 slack -148833611228287540
+r5_noEW_10 249583578459396774 slack 20065419608754955
+jetfamily_30 55273327374501056 slack 214375670693650673
+proper_nonisolated_30 27717024147548816 slack 241931973920602913
+b9_W3 72723418566344730 slack 196925579501806999
+b10_W3 102105737533714609 slack 167543260534437120
+b11_W3 246672219965526646 slack 22976778102625083
+site_test_30 214917851764662452 slack 54731146303489277
+r3_30 231517272353466718 slack 38131725714685011
+all_30 2325820251226247998217 slack -2325550602228179846488
+cb A k 7100 178469 134920
+all_5 240702112412487960 slack 28946885655663769
+quadratic_or_cubicW6 18927032674299291 slack 250721965393852438
+all_6 197945520982196972 slack 71703477085954757
+all_7 269498604662787483 slack 150393405364246
+all_8 261061028759393093 slack 8587969308758636
+g1_8 191080268793344502 slack 78568729274807227
+b8_W2 74461378330242305 slack 195187619737909424
+b8_W3 49582269960625875 slack 220066728107525854
+g1_9 223111726980153623 slack 46537271087998106
+all_9 243622686975893576 slack 26026311092258153
+b9_W2 87274191871326611 slack 182374806196825118
+r4_20 268599997024164454 slack 1049001043987275
+r4_21 283574894088768990 slack -13925896020617261
+r4_30 418499847699813839 slack -148850849631662110
+r5_noEW_10 249586266552211443 slack 20062731515940286
+jetfamily_30 55290565777875626 slack 214358432290276103
+proper_nonisolated_30 27734262550923386 slack 241914735517228343
+b9_W3 72944443047918175 slack 196704555020233554
+b10_W3 102416062159558612 slack 167232935908593117
+b11_W3 247421917945465599 slack 22227080122686130
+site_test_30 215571040318731593 slack 54077957749420136
+r3_30 232220910659113550 slack 37428087409038179
+all_30 2336431410812685063954 slack -2336161761814616912225
+Scores heights shapes represented 5 3649 1202 21930490
+Allowance fixed at 70.65. The columns are alternatives.
+TABLES_EXACT_OK
