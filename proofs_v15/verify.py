@@ -10,14 +10,14 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
-PIN = '93ffa367ef186b2c0f9c8f9584dfc80cca70bcdccc9d088c02b11c01185ae09f'
-JOBS = ("large14.py","band14.py","local14.py","light14.py","sep14.py","component14.py","clusters14.py","pair14.py","polar14.py","roots14.py","tune14.py","tables.py")
+PIN = 'd4769485f70c877dfe8872870b59c1f6ee3bcc9595207b2b2c109440206a2159'
+JOBS = ("center15.py","global15.py","groups15.py","split15.py","extra15.py","repeat15.py","seven15.py","tables.py")
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def audit():
     assert __debug__, "run without optimization"
-    assert digest(ROOT.joinpath('koala_v13.zip'))==PIN
+    assert digest(ROOT.joinpath('koala_v14.zip'))==PIN
     for s in sorted(ROOT.rglob('*')):
         if s.suffix not in ('.py','.sh','.md','.txt','.csv'):
             continue
@@ -34,9 +34,9 @@ def audit():
                     assert getattr(x.func,'id','')!='float' and getattr(x.func,'attr','')!='float',s
     sources = {s.relative_to(ROOT).as_posix() for s in ROOT.rglob('*.py') if s.name!='verify.py'}
     assert set(JOBS)<=sources
-    with ZipFile(ROOT.joinpath('koala_v13.zip')) as archive:
+    with ZipFile(ROOT.joinpath('koala_v14.zip')) as archive:
         for name in sources-set(JOBS):
-            assert archive.read('koala_v13/'+('tables.py' if name=='tables13.py' else name))==ROOT.joinpath(name).read_bytes(),name
+            assert archive.read('koala_v14/'+('tables.py' if name=='tables14.py' else name))==ROOT.joinpath(name).read_bytes(),name
     manifest=ROOT.joinpath('SHA256SUMS').read_text().splitlines()
     names={line.split('  ',1)[1] for line in manifest}
     assert len(names)==len(manifest)
@@ -46,17 +46,17 @@ def audit():
         assert digest(ROOT.joinpath(name))==h,name
 
 def replay(work):
-    with ZipFile(ROOT.joinpath('koala_v13.zip')) as prev:
-        assert all(n.startswith('koala_v13/') and '..' not in Path(n).parts for n in prev.namelist())
+    with ZipFile(ROOT.joinpath('koala_v14.zip')) as prev:
+        assert all(n.startswith('koala_v14/') and '..' not in Path(n).parts for n in prev.namelist())
         prev.extractall(work)
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONHASHSEED='1')
-    print('Replaying pinned v13 including controls 1-6',flush=True)
+    print('Replaying pinned v14 including controls 1-6',flush=True)
     def one(job):
         return check_output([sys.executable,'-B',str(ROOT.joinpath(job))],cwd=work,env=env)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        prior=pool.submit(check_output,['sh','run.sh'],cwd=work.joinpath('koala_v13'),env=env)
+        prior=pool.submit(check_output,['sh','run.sh'],cwd=work.joinpath('koala_v14'),env=env)
         runs=[(job,pool.submit(one,job)) for job in JOBS]
-        output = [b'koala_v13.zip '+PIN.encode()+b'\n']
+        output = [b'koala_v14.zip '+PIN.encode()+b'\n']
         tail = []
         for job,future in runs:
             tail.extend((job.encode()+b'\n',future.result()))
