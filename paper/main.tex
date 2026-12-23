@@ -14,22 +14,20 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
 \usepackage[most]{tcolorbox}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=tealaccent,urlcolor=slateaccent,
+\usepackage[colorlinks=true,allcolors=black,
   pdftitle={},pdfauthor={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}]{hyperref}
 
-\definecolor{ink}{HTML}{14213D}
-\definecolor{slateaccent}{HTML}{334E68}
-\definecolor{tealaccent}{HTML}{0F766E}
-\definecolor{tealtint}{HTML}{EDF7F6}
-\definecolor{amberaccent}{HTML}{B45309}
-\definecolor{ambertint}{HTML}{FEF7EC}
-\definecolor{crimsonaccent}{HTML}{991B1B}
-\definecolor{crimsontint}{HTML}{FDF2F2}
-\definecolor{softtint}{HTML}{F5F7FA}
-\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{ink}{HTML}{000000}
+\definecolor{charcoal}{HTML}{333333}
+\definecolor{midgray}{HTML}{555555}
+\definecolor{strokegray}{HTML}{666666}
+\definecolor{rulegray}{HTML}{CCCCCC}
+\definecolor{medtint}{HTML}{EBEBEB}
+\definecolor{lighttint}{HTML}{F5F5F5}
+\definecolor{paletint}{HTML}{FAFAFA}
 
-\linespread{1.03}
-\setlength{\parskip}{0.28em}
+\linespread{1.05}
+\setlength{\parskip}{0.30em}
 \setlength{\parindent}{1.2em}
 \renewcommand{\topfraction}{0.88}
 \renewcommand{\bottomfraction}{0.85}
@@ -37,28 +35,28 @@
 \renewcommand{\floatpagefraction}{0.75}
 
 \titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
-\titleformat{\subsection}{\normalsize\bfseries\color{slateaccent}}{\thesubsection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{charcoal}}{\thesubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{1.35em}{0.45em}
 \titlespacing*{\subsection}{0pt}{0.95em}{0.30em}
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{slateaccent}\textit{A View from Infinity: Concrete RS List Decoding Beyond Order Two}}
-\fancyhead[R]{\small\color{slateaccent}\textit{Jonas Hertner}}
-\fancyfoot[C]{\small\color{slateaccent}\thepage}
+\fancyhead[L]{\small\color{midgray}\textit{A View from Infinity: Concrete RS List Decoding Beyond Order Two}}
+\fancyhead[R]{\small\color{midgray}\textit{Jonas Hertner}}
+\fancyfoot[C]{\small\color{midgray}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
 
 \fancypagestyle{plain}{
   \fancyhf{}
-  \fancyfoot[C]{\small\color{slateaccent}\thepage}
+  \fancyfoot[C]{\small\color{midgray}\thepage}
   \renewcommand{\headrulewidth}{0pt}
 }
 
 \newtheoremstyle{editorial}
-  {0.7em}{0.7em}{\itshape}{0pt}{\bfseries\color{ink}}{.}{0.5em}{}
+  {0.75em}{0.75em}{\itshape}{0pt}{\bfseries\color{ink}}{.}{0.5em}{}
 \newtheoremstyle{editorialplain}
-  {0.7em}{0.7em}{\normalfont}{0pt}{\bfseries\color{slateaccent}}{.}{0.5em}{}
+  {0.75em}{0.75em}{\normalfont}{0pt}{\bfseries\color{charcoal}}{.}{0.5em}{}
 
 \theoremstyle{editorial}
 \newtheorem{theorem}{Theorem}
@@ -70,7 +68,7 @@
 \newtcolorbox{calloutbox}[2][]{
   enhanced,
   breakable,
-  colback=softtint,
+  colback=lighttint,
   colframe=ink,
   boxrule=0pt,
   leftrule=2.5pt,
@@ -89,6 +87,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Bfull}{B_{\mathrm{full}}}
+\newcommand{\Tunit}{\,\mathrm{T}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\codesm}[1]{\texttt{\scriptsize #1}}
 \newcommand{\ord}{\operatorname{ord}}
@@ -103,37 +102,39 @@
   \vspace{0.9em}
   {\large Jonas Hertner\par}
   \vspace{0.3em}
-  {\small\color{slateaccent} 23~December~2026\par}
+  {\small\color{midgray} 23~December~2026\par}
 \end{center}
 \vspace{0.5em}
 
-\begin{calloutbox}[colback=softtint,colframe=ink]{Abstract}
+\begin{calloutbox}[colback=lighttint,colframe=ink]{Abstract}
 \small
-Modern hash-based STARKs rely on concrete list-decoding bounds for rate-$1/2$ Reed-Solomon codes far past the Johnson radius. On the KoalaBear benchmark ($p = 2{,}130{,}706{,}433$, extension field $\F_{p^6}$, block length $N = 2^{18}$), order-one differential bounds stall at $68.55$~bits and merged order-two bounds stop at $70.62$~bits. Recent asymptotic capacity breakthroughs use finite-anchor Hasse-Taylor lifting whose denominators explode across the evaluation domain, overshooting the $70.65$-bit target budget of $2.70 \times 10^{17}$ candidates by $18$ to $34$ orders of magnitude.
+Modern hash-based STARKs rely on concrete list-decoding bounds for rate-$1/2$ Reed-Solomon codes far past the Johnson radius. On the KoalaBear benchmark ($p = 2{,}130{,}706{,}433$, extension field $\F_{p^6}$, block length $N = 2^{18}$), order-one differential bounds stall at $68.55$~bits and merged Lean~4 order-two bounds stop at $70.62$~bits. Recent asymptotic capacity decoders expand in Hasse-Taylor series around finite evaluation sites, where clearing separant denominators inflates the Bezout degree across the evaluation domain and overshoots the $70.65$-bit target budget of $\Bfull \approx 269.65\Tunit$ ($1\Tunit = 10^{12}$) candidates by $18$ to $34$ orders of magnitude.
 
-This paper changes the vantage point from finite sites to $X = \infty$, and pairs that view with nested, mixed-degree, and paired matched-grade rank, moving-evaluation degree bounds for polynomial families, Jacobian variational flows, multi-layer received-value cuts, late Taylor pivots, and projective Wronskians. We report three strictly separated tiers of verified results. First, a machine-checked Lean~4 architecture of $704$ distinct modules ($682{,}080$~LOC) seals every regime outside irreducible order-three equations of jet degree $5 \le b \le 30$ and height overhead $201 \le h \le 3{,}849$, and proves a field-independent prefix-slicing theorem cutting naive incidence losses from $8\times$ to $3.15\times$. Second, exact-integer verified theorems ($v2$ through $v12$) break the $(1,2)$ pole-divisor barrier ($2.80 \times 10^{17}$ down to $1.94 \times 10^{17}$), yield one disjoint partition at $2.61 \times 10^{17}$, \textbf{unconditionally close every equation through degree nine ($b = 5$ at $2.39$, $b = 6$ at $1.97$, $b = 7$ at $2.68$, $b = 8$ at $2.60$, $b = 9$ at $2.43 \times 10^{17}$), every actual derivative-weight-$3$ equation through degree thirty ($2.31 \times 10^{17}$), every weight-$\le 4$ equation through degree twenty ($2.69 \times 10^{17}$), and every cubic-$W$ equation through degree eleven ($\le 2.46 \times 10^{17}$)} across all $3{,}649$ heights and thresholds $70.65$ to $71.00$; prove a moving-evaluation degree bound ($\deg C \le D^{l-1} \deg J$) sealing \textbf{all vanishing-numerator equations ($5.53 \times 10^{16}$) and all zero-separant and positive-dimensional polynomial families ($2.77 \times 10^{16}$) across every $W$-degree through degree thirty}; close multi-layer degree-$30$ regimes ($2.15 \times 10^{17}$); and crush every named adversary to at most one solution. Third, we reduce the entire remaining open frontier strictly to \textbf{isolated nonzero-separant points} in degrees ten through thirty ($r \ge 5$ for $b \le 20$, $r \ge 4$ for $b \ge 21$, leaving $2.42 \times 10^{17}$ isolated allowance). All Lean~4 modules, proofs, and exact replay scripts are publicly archived.
+This paper shifts the vantage point from received sites to $X = \infty$ and to an indeterminate moving point~$X$, coupling that view with paired physical-rank cancellation, Nakayama-length differential cuts, derivative-weight cones, Jacobian variational flows, and projective Wronskians. We separate all results into three strict epistemic tiers. First, a machine-checked Lean~4 stack of $704$ distinct modules ($682{,}080$~LOC) seals every regime outside irreducible order-three equations of jet degree $5 \le b \le 30$ and height overhead $201 \le h \le 3{,}849$, and proves a field-independent prefix-slicing theorem cutting naive incidence losses from $8\times$ to $3.15\times$. Second, mathematical proofs paired with zero-float, byte-exact integer replay (\code{EXACT\_DIFF\_ZERO}) establish a moving-evaluation degree inequality ($\deg C \le D^{l-1} \deg J$) that \textbf{eliminates every vanishing-numerator equation ($55.29\Tunit$) and every positive-dimensional polynomial family together with all zero-separant candidates ($27.73\Tunit$) across all $W$-degrees through $b = 30$}, reducing the remaining problem strictly to isolated points; \textbf{unconditionally close every equation through degree nine ($b = 5$ through $9$), every quadratic-$W$ ($106.11\Tunit$) and cubic-$W$ ($102.42\Tunit$) decic across all $3{,}649$ heights, and unrestricted decics through height $2{,}001$ at $70.65$~bits ($239.48\Tunit$, $44$ of $55$ patterns through full height)}; close all weight-$3$ equations through $b = 30$ ($231.34\Tunit$), all weight-$\le 4$ through $b = 20$ ($268.59\Tunit$), all $EW$-free weight-$\le 5$ through $b = 11$ ($251.63\Tunit$), and uniform top-layer cuts through $b = 30$ ($202.00\Tunit$); and establish Nakayama differential cuts for isolated points. Third, we prove three exact sharpness barriers and isolate the exact surviving open frontier, beginning with one linear-$W$ weight-$5$ decic pattern ($8{\times}1$ squarefree with vanishing affine polar) and continuing to isolated nonzero-separant points in $10 \le b \le 30$. All Lean~4 modules, proofs, and exact replay scripts are publicly archived.
 \end{calloutbox}
 
 \section{Why Concrete List Decoding Stalls}
 \label{sec:intro}
 
-Fast cryptographic proofs pay for every missing bit of soundness. In interactive Reed-Solomon proximity tests such as FRI and its successors, shortening the proof means lowering the agreement threshold~$A$ required of an accepted codeword while proving that the list of nearby polynomials stays smaller than a strict security budget. At rate~$1/2$, the classical Johnson bound guarantees small lists only down to agreement ratio $1/\sqrt{2} \approx 0.7071$, which buys $64.00$~bits of soundness over $128$ queries. Pushing further requires algebraic differential equations that encode agreement with a received word across Hasse derivatives of order one, two, or three.
+Fast cryptographic proofs pay for every missing bit of soundness. In interactive Reed-Solomon proximity tests such as FRI and its successors, shortening a proof means lowering the agreement threshold~$A$ required of an accepted codeword while proving that the list of nearby polynomials stays below a strict security allowance. At rate~$1/2$, the classical Johnson bound guarantees small lists only down to agreement ratio $1/\sqrt{2} \approx 0.7071$, which buys $64.00$~bits of soundness over $128$ queries. Every bit past $64.00$ requires algebraic differential equations that encode agreement with a received word across Hasse derivatives of order one, two, or three.
 
-On the KoalaBear interactive Reed-Solomon benchmark, those numbers are concrete and unforgiving. The base field has prime $p = 2{,}130{,}706{,}433$ (with $p \equiv 2 \pmod{3}$ and $(p - 1)/2^{18} = 8{,}128$), coefficients live in the degree-six extension $L = \F_{p^6}$ ($\log_2 |L| \approx 185.93$), the evaluation domain consists of $N = 2^{18} = 262{,}144$ prime-field points, and the target code has dimension $K = 2^{17} = 131{,}072$. After standard proximity-gap reductions, the core list-decoding task asks how many distinct polynomials $f \in L[X]$ of degree at most $k = 131{,}071 + h$ (for height overhead $201 \le h \le 3{,}849$, so $k \le 134{,}920$) can agree with an arbitrary received word $w$ on at least~$A$ sites. At $70.65$~bits of soundness, $A = 178{,}808$ (with $128 \cdot (-\log_2(A/N)) \approx 70.6494$ and $3A - N - 2k \ge 4{,}440$); sensitivity through $71.00$~bits runs down to $A = 178{,}469$. The full integer candidate allowance at $70.65$~bits is
+On the KoalaBear interactive Reed-Solomon benchmark, those numbers are concrete and unforgiving. The base prime is $p = 2{,}130{,}706{,}433$ (with $p \equiv 2 \pmod{3}$ and $(p - 1)/2^{18} = 8{,}128$), coefficients live in the degree-six extension $L = \F_{p^6}$ ($\log_2 |L| \approx 185.93$), the evaluation domain consists of $N = 2^{18} = 262{,}144$ prime-field sites, and the target code has dimension $K = 2^{17} = 131{,}072$. After standard proximity-gap reductions, the core list-decoding task asks how many distinct polynomials $f \in L[X]$ of degree at most $k = 131{,}071 + h$ (across height overhead $201 \le h \le 3{,}849$, so $k \le 134{,}920$) can agree with an arbitrary received word $w$ on at least~$A$ sites. At $70.65$~bits of soundness, $A = 178{,}808$ (with $128 \cdot (-\log_2(A/N)) \approx 70.6494$ and $3A - N - 2k \ge 4{,}440$); sensitivity checks run through five scores down to $71.00$~bits ($A = 178{,}469$).
+
+Throughout this paper, we measure in-budget list counts in units of $\mathbf{1\Tunit = 10^{12}}$ polynomials (retaining scientific notation for astronomical overflows, and listing every exact 18-digit integer in Appendix~\ref{app:repro}). At $70.65$~bits, the exact candidate allowance is
 \begin{equation}
   \label{eq:budget}
-  \Bfull \;=\; 269{,}648{,}998{,}068{,}151{,}729 \;\approx\; 2.70 \times 10^{17}.
+  \Bfull \;=\; 269{,}648{,}998{,}068{,}151{,}729 \;\approx\; 269.65\Tunit.
 \end{equation}
-All higher-score sensitivity checks hold $\Bfull$ fixed so that margins remain directly comparable.
+All higher-score sensitivity checks hold $\Bfull$ fixed so margins remain directly comparable across scores.
 
 \paragraph{The concrete wall beyond order two.}
-Recent work has transformed the asymptotic landscape while leaving this concrete regime wide open. First, a wave of proximity-gap counterexamples~\cite{CS25,DG25,KKH26,Kambire26,DKTZ26,KTZ26} proved that general linear codes cannot surpass $1.5$ times the Johnson gap and that Reed-Solomon proximity gaps fail near capacity over both binary and prime fields. Reaching $70.65$~bits therefore demands Reed-Solomon differential algebra rather than generic coding bounds. Second, first-order hidden-derivative methods~\cite{DKT26,Gab26,ArkLib26} hit an exact rate-$1/2$ threshold of $(1 + \sqrt{6})/5 \approx 0.6899$, capping at $68.55$~bits ($A \ge 180{,}853$). Third, formal order-two analysis on KoalaBear tops out at $70.62$~bits in the merged Proximity Prize benchmark~\cite{ProximityPrizePR882}, because the order-two interpolation box runs out of free monomials past that agreement ratio.
+Recent breakthroughs have transformed asymptotic list decoding while leaving this concrete regime wide open. First, a wave of proximity-gap counterexamples~\cite{CS25,DG25,KKH26,Kambire26,DKTZ26,KTZ26} proved that general linear codes cannot surpass $1.5$ times the Johnson gap and that Reed-Solomon proximity gaps fail near capacity over both binary and prime fields. Crossing $70.65$~bits therefore demands Reed-Solomon differential algebra rather than generic coding bounds. Second, first-order hidden-derivative methods~\cite{DKT26,Gab26,ArkLib26} hit an exact rate-$1/2$ ceiling of $(1 + \sqrt{6})/5 \approx 0.6899$, stopping at $68.55$~bits ($A \ge 180{,}853$). Third, formal order-two analysis on KoalaBear tops out at $70.62$~bits in the merged Proximity Prize benchmark~\cite{ProximityPrizePR882}, because the order-two interpolation box runs out of free monomials past that agreement ratio.
 
-One might hope that the 2026 polynomial-time capacity breakthroughs~\cite{Jer26,BCPZZ26,HKS26,YZ26} would settle $70.65$~bits immediately. They do not. Table~\ref{tab:lit} audits each approach against KoalaBear's exact parameters. The finite-anchor Hasse-Taylor lifting theorems of Jeronimo~\cite{Jer26} and Harsha, Kumar, and Saptharishi~\cite{HKS26} apply to arbitrary words and prime-field domains, yet expanding around a finite point divides recursively by powers of the separant $R_W$. Even on a single chart before summing over anchors, the resulting Bezout degree hits $2.56 \times 10^{52}$ in~\cite{Jer26} and $1.30 \times 10^{36}$ in~\cite{HKS26}, exceeding $\Bfull$ by $34$ and $18$ orders of magnitude. Kopparty-style root finding in~\cite{BCPZZ26} incurs a factor $q^{4r+6}$ that is vacuous for $q = p^6 \approx 2^{186}$, while Yuan and Zhu~\cite{YZ26} require block lengths above $e^{10^4}$ and multi-coset domains over $\F_p$ rather than a single subgroup over $\F_{p^6}$.
+One might hope that the 2026 polynomial-time capacity breakthroughs~\cite{Jer26,BCPZZ26,HKS26,YZ26} would settle $70.65$~bits at once. They do not. Table~\ref{tab:lit} audits each approach against KoalaBear's exact parameters. The finite-anchor Hasse-Taylor lifting theorems of Jeronimo~\cite{Jer26} and Harsha, Kumar, and Saptharishi~\cite{HKS26} apply to arbitrary words and prime-field domains, yet expanding around a finite site divides recursively by powers of the separant $R_W$. Even on a single chart before summing over anchors, the resulting Bezout degree hits $2.56 \times 10^{52}$ in~\cite{Jer26} and $1.30 \times 10^{36}$ in~\cite{HKS26}, exceeding $\Bfull$ by $34$ and $18$ orders of magnitude. Kopparty-style root finding in~\cite{BCPZZ26} incurs a factor $q^{4r+6}$ that is vacuous for $q = p^6 \approx 2^{186}$, while Yuan and Zhu~\cite{YZ26} require block lengths above $e^{10^4}$ and multi-coset domains over $\F_p$ rather than a single subgroup over $\F_{p^6}$.
 
 \begin{table}[t]
 \centering
-\caption{Concrete audit of 2026 Reed-Solomon list-decoding bounds on the KoalaBear $70.65$-bit benchmark ($N = 2^{18}$, $k_{\max} = 134{,}920$, $A = 178{,}808$, target budget $\Bfull \approx 2.70 \times 10^{17}$).}
+\caption{Concrete audit of 2026 Reed-Solomon list-decoding bounds on the KoalaBear $70.65$-bit benchmark ($N = 2^{18}$, $k_{\max} = 134{,}920$, $A = 178{,}808$, target budget $\Bfull \approx 269.65\Tunit$).}
 \label{tab:lit}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -143,236 +144,507 @@ One might hope that the 2026 polynomial-time capacity breakthroughs~\cite{Jer26,
 \midrule
 Classical Johnson & $0$ & $64.00$~b & $O(N)$ & Stops $30{,}500+$ hits above $A$. \\
 Dao, Kominers, Thaler~\cite{DKT26};\newline Gabizon~\cite{Gab26} & $1$ & $68.55$~b & $O(N)$ & Exact $d = 1$ cap ($A \ge 180{,}853$). \\
-Proximity Prize PR~\#882~\cite{ProximityPrizePR882} & $2$ & $70.62$~b & $< 2.75 \times 10^{17}$ & Merged Lean~4 order-$2$ ceiling. \\
+Proximity Prize PR~\#882~\cite{ProximityPrizePR882} & $2$ & $70.62$~b & $< 275\Tunit$ & Merged Lean~4 order-$2$ ceiling. \\
 Brakensiek et al.~\cite{BCPZZ26} & $3$ & Capacity & $q^{18} \approx 2^{3347}$ & Vacuous for $q = p^6 \approx 2^{186}$. \\
 Jeronimo~\cite{Jer26} & $3$ & Capacity & $2.56 \times 10^{52}$ & $9.49 \times 10^{34}\times$ over $\Bfull$ (single chart). \\
 Harsha, Kumar, Saptharishi~\cite{HKS26} & $3$ & Capacity & $1.30 \times 10^{36}$ & $4.83 \times 10^{18}\times$ over $\Bfull$ (single chart). \\
 Yuan, Zhu~\cite{YZ26} & $\gg 1$ & Capacity & $O(1)$ asymp. & Needs $b > e^{10^4}$, multi-coset, $\F_p$. \\
-\textbf{This work (infinity + moving eval.)} & $\mathbf{3}$ & $\mathbf{70.65\text{ to }71.00}$ & $\mathbf{\le 2.69 \times 10^{17}}$ & \textbf{Lean~4 outside $5 \le b \le 30$; all $b \le 9$, $r \le 3$ ($b \le 30$), $r \le 4$ ($b \le 20$), $u = 3$ ($b \le 11$), and all pos.-dim.\ families ($b \le 30$) closed; open frontier is isolated points in $10 \le b \le 30$.} \\
+\textbf{This work (infinity + moving eval.)} & $\mathbf{3}$ & $\mathbf{70.65\text{ to }71.00}$ & $\mathbf{\le 268.6\Tunit}$ & \textbf{Lean~4 outside $5 \le b \le 30$; all $b \le 9$, all $u \ge 2$ at $b = 10$, unrestr.\ $b = 10$ ($h \le 2{,}001$), all pos.-dim.\ families ($b \le 30$) closed; open frontier is isolated points.} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \paragraph{The order-three algebraic differential equation.}
-To cross $70.62$~bits, we interpolate an irreducible polynomial in four formal Hasse jet slots $(Y, Z, E, W)$ corresponding to $(f, f^{[1]}, f^{[2]}, f^{[3]})$, where the $j$-th Hasse derivative sends $X^i$ to $\binom{i}{j} X^{i-j}$ for $i \ge j$ and zero otherwise. Every candidate polynomial $f$ of degree at most $k$ satisfies the static identity
+To cross $70.62$~bits, we interpolate an irreducible polynomial in four formal Hasse jet slots $(Y, Z, E, W)$ representing $(f, f^{[1]}, f^{[2]}, f^{[3]})$, where the $j$-th Hasse derivative sends $X^i$ to $\binom{i}{j} X^{i-j}$ for $i \ge j$ and zero otherwise. Every candidate polynomial $f$ of degree at most~$k$ satisfies the static identity
 \begin{equation}
   \label{eq:ode}
   R\big(X,\, f,\, f^{[1]},\, f^{[2]},\, f^{[3]}\big) \;=\; 0.
 \end{equation}
-After stripping $X$-content, $R$ is primitive and irreducible over $L(X)$, and its monomials obey four jet caps: total jet degree $b$ (weights $(1,1,1,1)$), total derivative order $r_j$ (weights $(0,1,2,3)$), upper order $r_c$ (weights $(0,0,1,2)$), and $W$-degree $r_d$ (weights $(0,0,0,1)$), plus the true-weight cap assigning $X$ weight~$1$ and slot~$j$ weight $k - j$, bounded by $bk$. Our machine-checked Lean~4 stack reduces the entire $70.65$-bit problem to the compact wedge
+After stripping $X$-content, $R$ is primitive and irreducible over $L(X)$, and its monomials obey four jet caps: exact total jet degree $b$ (weights $(1,1,1,1)$), derivative weight $r$ (weights $(0,1,2,3)$), upper weight $c$ (weights $(0,0,1,2)$), and exact $W$-degree $u$ (weights $(0,0,0,1)$), plus the true-weight cap assigning $X$ weight~$1$ and slot~$j$ weight $k - j$, bounded by $bk$. Our machine-checked Lean~4 stack seals everything outside the compact wedge
 \[
-  5 \le b \le 30,\qquad 4 \le r_j \le 12,\qquad 2 \le r_c \le 6,\qquad 1 \le r_d \le 3,
+  5 \le b \le 30,\qquad 4 \le r \le 12,\qquad 2 \le c \le 6,\qquad 1 \le u \le 3,
 \]
-subject to $2 r_d \le r_c$ and $2 r_c - r_d \le r_j \le b + r_c$, across height overheads $201 \le h \le 3{,}849$.
+subject to $2u \le c$ and $2c - u \le r \le b + c$, across height overheads $201 \le h \le 3{,}849$. We write $H$ for maximum horizontal degree $z + e + j$, $g$ for maximum $e + j$, and $H_i$ for maximum horizontal degree on the homogeneous jet layer of degree $b - i$.
 
 \paragraph{Honest epistemic accounting.}
-In concrete list decoding, mixing machine-checked proofs with conditional bounds creates confusion. Throughout this paper, we keep three tiers strictly separate (Table~\ref{tab:ledger}). Tier~I consists of theorems compiled in Lean~4 and verified by \code{leanchecker} under standard axioms only ($704$ distinct modules). Tier~II consists of mathematical proofs whose arithmetic, finite-field controls, and grid tables are verified by zero-float, zero-division integer scripts replaying to byte-exact agreement (\code{EXACT\_DIFF\_ZERO}) across versions $v2$ through $v12$ of our proof archive; in particular, Tier~II raises consecutive unconditional closure across all heights from $b \le 4$ to $b \le 9$, closes every actual derivative-weight-$3$ equation through degree~$30$, every weight-$\le 4$ equation through degree~$20$, every cubic-$W$ equation through degree~$11$, and every vanishing-numerator equation or positive-dimensional polynomial family across all $W$-degrees through degree~$30$. Tier~III isolates the exact obstructions, the balanced-incidence rank boundary, and the remaining open frontier reduced strictly to isolated nonzero-separant points in degrees ten through thirty ($10 \le b \le 30$). We never add spare budgets from overlapping partitions, and we never claim an unverified global soundness score. Every Lean~4 module, proof document, and byte-exact replay bundle is publicly archived at \url{https://github.com/jonashertner/view-from-infinity-rs} (details and SHA-256 checksums in Appendix~\ref{app:repro}).
+In concrete list decoding, mixing machine-checked proofs with conditional bounds breeds confusion. Throughout this paper, we keep three tiers strictly separate (Table~\ref{tab:ledger}). \textbf{Tier~I} consists of theorems compiled in Lean~4 and verified by \code{leanchecker} under standard axioms only ($704$ distinct modules). \textbf{Tier~II} consists of mathematical proofs whose finite-field algebra, elimination certificates, inequalities, and grid tables are checked by zero-float, zero-division Python~3.12 scripts replaying to byte-exact agreement (\code{EXACT\_DIFF\_ZERO}). \textbf{Tier~III} records exact sharpness barriers, counterexamples, and the remaining open frontier. We never add spare budgets across overlapping partitions, we never treat conditional allowances as established bounds, and we claim no unverified protocol soundness score. All Lean~4 modules, proofs, and exact replay bundles are publicly archived at \url{https://github.com/jonashertner/view-from-infinity-rs} (details and SHA-256 checksums in Appendix~\ref{app:repro}).
 
 \begin{table}[!htbp]
 \centering
-\caption{Three-tier epistemic ledger for KoalaBear $70.65$ to $71.00$~bits ($\Bfull \approx 2.70 \times 10^{17}$). Exact 18-digit integer bounds and replay commands appear in Appendix~\ref{app:repro}.}
+\caption{Three-tier epistemic ledger for KoalaBear $70.65$ to $71.00$~bits (budget $\Bfull \approx 269.65\Tunit$, where $1\Tunit = 10^{12}$). Full 18-digit integer values and replay commands appear in Appendix~\ref{app:repro}.}
 \label{tab:ledger}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.04}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}rrY@{}}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.55cm}rrY@{}}
 \toprule
-\textbf{Result / Witness} & \textbf{$70.65$ Scale} & \textbf{$71.00$ Scale} & \textbf{Scope and Hypotheses} \\
+\textbf{Result / Witness} & \textbf{$70.65$ Bound} & \textbf{$71.00$ Bound} & \textbf{Scope and Hypotheses} \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{\color{tealaccent}Tier~I: Machine-Checked in Lean~4 ($704$ distinct modules, \code{leanchecker}, standard axioms only)}} \\
+\multicolumn{4}{@{}l}{\textbf{\color{ink}Tier~I: Machine-Checked in Lean~4 ($704$ distinct modules, \code{leanchecker}, standard axioms only)}} \\
 \midrule
-Universal prefix slicing & $3.15\times$ & $3.17\times$ & Arbitrary field, zero char/closure assumption; cuts $8\times \to (N/A)^3$. \\
-Scalar list closure & $5.22 \times 10^{15}$ & N/A & Unconditional ($h \le 0$); $2$ dedicated + $1$ shared scalar modules. \\
-Outer height windows & $\le 2.65 \times 10^{17}$ & N/A & Unconditional for $1 \le h \le 200$ and $3{,}850 \le h \le 35{,}599$. \\
-Moving-factor 36-band cover & $\le 2.62 \times 10^{17}$ & N/A & All $201 \le h \le 3{,}849$ off static surfaces. \\
-Static $b \ge 31$ \& $b \le 4$ & $< \Bfull$ & N/A & Zero-pole + split singular stratification; 3-cap support charts. \\
-Ordinary-hit incidence split & $\le 2.00 \times 10^{17}$ & N/A & Leaves only candidates with $\ge 163{,}305$ singular hits ($b \le 30$). \\
+Universal prefix slicing & $3.15\times$ & $3.17\times$ & Arbitrary field, no char/closure assumption; $8\times \to (N/A)^3$. \\
+Scalar list closure ($h \le 0$) & $5.22\Tunit$ & N/A & Unconditional ($2$ dedicated + $1$ shared scalar modules). \\
+Outer height windows & $\le 265\Tunit$ & N/A & Unconditional for $1 \le h \le 200$ and $3{,}850 \le h \le 35{,}599$. \\
+Moving-factor 36-band cover & $\le 262\Tunit$ & N/A & All $201 \le h \le 3{,}849$ off static surfaces. \\
+Static $b \ge 31$ \& $b \le 4$ & $< \Bfull$ & N/A & Zero-pole + split singular stratification; 3-cap charts. \\
+Ordinary-hit incidence split & $\le 200\Tunit$ & N/A & Forces $\ge 163{,}305$ singular hits ($b \le 30$). \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{\color{amberaccent}Tier~II: Proved and Exact-Integer Verified (\code{EXACT\_DIFF\_ZERO}, $v2$ through $v12$)}} \\
+\multicolumn{4}{@{}l}{\textbf{\color{ink}Tier~II: Mathematical Proofs + Byte-Exact Integer Replay (\code{EXACT\_DIFF\_ZERO})}} \\
 \midrule
-\textbf{All $b \le 9$ (uncond.)} & $\mathbf{2.68 \times 10^{17}}$ & $\mathbf{2.695 \times 10^{17}}$ & \textbf{All $b = 5$ ($2.39$), $6$ ($1.97$), $7$ ($2.68$), $8$ ($2.60$), $9$ ($2.43 \times 10^{17}$, $v8$ to $v12$).} \\
-\textbf{Pos.-dim.\ families \& $N_{k+1} \equiv 0$} & $\mathbf{5.53 \times 10^{16}}$ & $\mathbf{5.53 \times 10^{16}}$ & \textbf{All $W$-deg., $b \le 30$ ($v12$): $N_{k+1} \equiv 0$ full list; else zero-sep.\ + families $\le 2.77 \times 10^{16}$.} \\
-\textbf{Weight $r \le 4$ ($b \le 20$) \& $r = 3$ ($b \le 30$)} & $\mathbf{2.69 \times 10^{17}}$ & $\mathbf{2.69 \times 10^{17}}$ & \textbf{All $r \le 4$ ($b \le 20$, $v12$); $r = 3$ ($b \le 30$, $2.31$); $r \le 5$ $EW$-free ($b \le 10$, $2.50$); $u = 3$ ($b \le 11$, $2.46 \times 10^{17}$).} \\
-Omitted-slot $(1,2)$ \& partition & $2.61 \times 10^{17}$ & $2.63 \times 10^{17}$ & $5/2 \to 13/6$ breaks $v4$ barrier ($1.94 \times 10^{17}$); $(9b/8)U^3$ ($v5$). \\
-Unified centered descent & $2.65 \times 10^{17}$ & $2.67 \times 10^{17}$ & Cutoff $B = 19$ at $b \le 30$; $B = 2$ (empty) at $b = 5$ ($2.23 \times 10^{17}$). \\
-Multi-layer $b = 30$ \& 4-cap rank & $2.15 \times 10^{17}$ & $2.16 \times 10^{17}$ & $H_0 \ge 9, H_1 \ge 11, H_2 \ge 12, H_3 \ge 13, (8, \ge 10)$ ($v10, v11$); 4-cap $2.67 \times 10^{17}$. \\
-Late \& 4th-digit pivots ($b \le 30$) & $1.47 \times 10^{16}$ & $1.48 \times 10^{16}$ & 2D late pivot ($83{,}337$ sites, $v10$); 4th-digit $(A)$ $< \Bfull$ ($95{,}696$ sites). \\
-Projective Wronskians ($421$ prof.) & $5.27 \times 10^{16}$ & $5.29 \times 10^{16}$ & Power sums up to $b = 30$; $(T5)$ $2.37 \times 10^{17}$; $(T8)$ $2.44 \times 10^{17}$. \\
-Named adversaries $M_1, M_2, M_3, R_{\mathrm{delay}}$ & $\le 1$ & $\le 1$ & Exact polynomial solution set before imposing the word. \\
+\textbf{All $b = 5$ through $9$ (uncond.)} & $\mathbf{\le 267.97\Tunit}$ & $\mathbf{\le 269.50\Tunit}$ & \textbf{Full height $h \le 3{,}849$; $b = 9$ is $242.70\Tunit$ / $243.62\Tunit$.} \\
+\textbf{Decics $b = 10$ ($u \ge 2$ \& partial $u = 1$)} & $\mathbf{106.11\Tunit}$ & $\mathbf{106.11\Tunit}$ & \textbf{All $u = 2, 3$ full height; all $b = 10$ for $h \le 2{,}001$ ($239.48\Tunit$, $44/55$ $EW$ patterns through $3{,}849$).} \\
+\textbf{Pos.-dim.\ families \& $N_{k+1} \equiv 0$} & $\mathbf{27.71\Tunit}$ & $\mathbf{27.73\Tunit}$ & \textbf{All $W$-deg., $b \le 30$: zero-sep.\ + families ($N_{k+1} \equiv 0$ full list $55.29\Tunit$); leaves $241.94\Tunit$ isolated room.} \\
+\textbf{Weight cones \& cubic-$W$} & $\mathbf{\le 268.59\Tunit}$ & $\mathbf{\le 268.60\Tunit}$ & \textbf{All $r \le 3$ ($b \le 30$, $231.34\Tunit$); $r \le 4$ ($b \le 20$, $268.59\Tunit$); $EW$-free $r \le 5$ ($b \le 11$, $251.63\Tunit$); $u = 3$ ($b \le 11$, $246.48\Tunit$).} \\
+Uniform top-layer $H_0$ ladder & $\le 204.68\Tunit$ & $\le 204.68\Tunit$ & $11..14$ ($H_0 \ge 4$) through $b = 30$ ($H_0 \ge 9$ or $\sum s \le 5{,}635{,}694$, $202.00\Tunit$); $200$ order limits. \\
+Isolated Nakayama / curve cuts & $\le 268.37\Tunit$ & $\le 268.39\Tunit$ & Conditional at $b = 30$: proper $Q$ ($d \le 131$, or $26{,}472$ if $e = 0$) or curve witness ($e_C \le 102$, $533$ linear-$W$). \\
+Infinity partition \& descent & $261.20\Tunit$ & $262.69\Tunit$ & $(9b/8)U^3$ via $5/2 \to 13/6$ omitted-slot shift; unified descent $B = 19$ ($265.21\Tunit$). \\
+Wronskians, late pivots, adversaries & $\le 52.65\Tunit$ & $\le 52.85\Tunit$ & $421$ power-sum profiles; 2D late pivot ($14.67\Tunit$); $M_1, M_2, M_3, R_{\mathrm{delay}} \le 1$ solution. \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{\color{crimsonaccent}Tier~III: Exact Obstructions, Rank Boundary, and Open Frontier ($10 \le b \le 30$, isolated points only)}} \\
+\multicolumn{4}{@{}l}{\textbf{\color{ink}Tier~III: Exact Sharpness Barriers, Counterexamples, and Open Frontier (isolated points only)}} \\
 \midrule
-False quotient-order shortcut & Order~$1$ & Order~$1$ & $Q = R H_{\mathrm{pole}} + Q_{\mathrm{ord}}$; tangent rescue loses $62{,}000\times$. \\
-$(30,6,4,2)$ pole-divisor barrier & $\ge 2.80 \times 10^{17}$ & $\ge 2.82 \times 10^{17}$ & Defeated every independent $\PP^1_c$ divisor $(D', B, C)$ (broken in $v5$). \\
-Balanced-incidence boundary ($v9$) & $< 0$ margin & $< 0$ margin & $(30, 12, 6)$: bypassed at $H_0 \ge 9, H_1 \ge 11, (8, \ge 10)$; open below. \\
-Open degree-$10$ ($b = 10, u \le 2$) & $3.59 \times 10^{20}$ & $3.61 \times 10^{20}$ & First open: isolated $r \ge 5$ (with $EW$ if $r = 5$), $u \le 2$ ($5.87 \times 10^{16}$ site test). \\
-Open $b = 30$ fallback ($10 \le b \le 30$) & $2.32 \times 10^{21}$ & $2.34 \times 10^{21}$ & Isolated nonzero-sep.\ worst case ($2.42 \times 10^{17}$ isolated room; $19.5\times$ below $v4$). \\
+Nonlinear clearing sharpness & $P^{2i-7}$ sharp & $P^{2i-7}$ sharp & Linear $W$ saves $2\times$ ($P^{i-3}$); $u = 2, 3$ attain $P^{2i-7}$. \\
+Raw $r = 4, 5$ cone sharpness & $b = 20, 11$ & $b = 20, 11$ & Single equation forces entire polytope $T \le n, J \le m, e \le 1$. \\
+Order-$4$ saturation & $J \notin (R, R')$ & $J \notin (R, R')$ & $Y^n J \in (R, R')$ on $Y^n W - Z^2(1 + Z^3)$; naive rank fails. \\
+First open case ($b = 10, u = 1$) & $3.59 \times 10^{20}$ & $3.61 \times 10^{20}$ & Weight-$5$ $8{\times}1$ squarefree $EW$ with $U \equiv 0$, $h > 2{,}001$ ($1{,}572$ at $71.00$). \\
+Open $b = 30$ isolated fallback & $2.32 \times 10^{21}$ & $2.34 \times 10^{21}$ & Isolated nonzero-sep.\ worst case ($241.94\Tunit$ isolated room). \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Slicing from Infinity}
+\section{A View from Infinity and Moving Evaluations}
 \label{sec:infinity}
 
-Why do finite-anchor capacity decoders miss KoalaBear's budget by $18$ to $34$ orders of magnitude, while expanding at $X = \infty$ lands right inside the budget? The reason is purely geometric.
+Why do finite-anchor capacity decoders miss KoalaBear's budget by $18$ to $34$ orders of magnitude, while expanding at $X = \infty$ or evaluating at an indeterminate~$X$ lands inside the budget? The reason is purely geometric.
 
-When you expand a candidate polynomial $f(X)$ in Taylor series around a finite evaluation point $x_0$, the equation $R(x_0 + t, f, f^{[1]}, f^{[2]}, f^{[3]}) = 0$ solves recursively for the $t$-coefficients $f^{[3 + j]}(x_0)$ by dividing at every step by the separant $R_W(x_0, f(x_0), f^{[1]}(x_0), f^{[2]}(x_0), f^{[3]}(x_0))$. After $k$ steps, the denominator carries $R_W$ raised to power $2k - 1$. Because $R_W$ depends on the initial jet and has total $X$-degree $D = O(bk)$, clearing denominators inflates the numerator degree to $O(k D) = O(b k^2)$ in~\cite{HKS26} (and $O(b k^3)$ in~\cite{Jer26}). Intersecting three such high-degree constraints in the three-dimensional initial-jet space cubes that degree, yielding $O(k^6)$ in~\cite{HKS26} and $O(k^9)$ in~\cite{Jer26}. At $k = 134{,}920$ and $b = 30$, $(2kD)^3$ is already $1.30 \times 10^{36}$.
+\subsection{Why Finite Anchors Explode and Infinity Does Not}
+\label{subsec:inf-vs-finite}
 
-Now look at the same polynomial from $X = \infty$. Write $T = X^{-1}$ and expand the candidate downward from its leading term:
+Expand a candidate polynomial $f(X)$ in Taylor series around a finite evaluation point~$x_0$. The differential equation $R(x_0 + t, f, f^{[1]}, f^{[2]}, f^{[3]}) = 0$ solves recursively for the higher Taylor digits $f^{[3 + j]}(x_0)$ by dividing at every step by the separant $R_W(x_0, f(x_0), f^{[1]}(x_0), f^{[2]}(x_0), f^{[3]}(x_0))$. After $k$ steps, the denominator carries $R_W$ raised to power $2k - 1$. Because $R_W$ depends on the initial jet and carries $X$-degree $D = O(bk)$, clearing denominators inflates the numerator degree to $O(k D) = O(b k^2)$ in~\cite{HKS26} (and $O(b k^3)$ in~\cite{Jer26}). Intersecting three such constraints in the three-dimensional initial-jet space cubes that degree, yielding $O(k^6)$ in~\cite{HKS26} and $O(k^9)$ in~\cite{Jer26}. At $k = 134{,}920$ and $b = 30$, $(2kD)^3$ is already $1.30 \times 10^{36}$.
+
+Now look at the exact same polynomial from $X = \infty$. Set $T = X^{-1}$ and expand downward from the leading term:
 \[
   f(X) \;=\; X^d \sum_{i = 0}^{d} a_i T^i, \qquad J_i \;=\; \Big(1,\; d - i,\; \binom{d - i}{2},\; \binom{d - i}{3}\Big).
 \]
-After scaling each Hasse jet slot $j$ by $X^{j - d}$ and factoring out the highest power of $X$, the differential equation~\eqref{eq:ode} becomes a formal power series $\sum_{\delta \ge 0} T^\delta F_\delta(V) = 0$ with $V = \sum_i a_i J_i T^i$. At leading order $\delta = 0$, the equation imposes a single univariate polynomial $H_d(c) = F_0(c J_0) = 0$ on the leading coefficient $c = a_0$.
+After scaling each Hasse jet slot $j$ by $X^{j - d}$ and factoring out the highest power of~$X$, equation~\eqref{eq:ode} becomes a formal power series $\sum_{\delta \ge 0} T^\delta F_\delta(V) = 0$ with $V = \sum_i a_i J_i T^i$. At leading order $\delta = 0$, the equation imposes a single univariate polynomial $H_d(c) = F_0(c J_0) = 0$ on the leading coefficient $c = a_0$.
 
 \begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   font=\footnotesize,
-  stepbox/.style={draw,rounded corners=2.5pt,inner sep=5pt,align=flush center,text width=6.85cm,minimum height=1.18cm,fill=white},
+  stepbox/.style={draw,rounded corners=2.5pt,inner sep=4.5pt,align=flush center,text width=6.45cm,minimum height=1.18cm,fill=white},
   arr/.style={-{Stealth[length=5pt]},thick}
 ]
-  % Left column: Finite-Anchor Lifting
-  \node[font=\small\bfseries\color{crimsonaccent},align=center] (Ltitle) at (-4.15,0)
+  \node[font=\small\bfseries\color{charcoal},align=center] (Ltitle) at (-3.95,0)
     {Finite-Anchor Lifting (\cite{Jer26,HKS26})};
-  \node[stepbox,draw=crimsonaccent!65,below=0.25cm of Ltitle] (L1)
+  \node[stepbox,draw=strokegray,below=0.25cm of Ltitle] (L1)
     {Pick finite anchor $x_0$ with $R_W(x_0, \text{jet}) \neq 0$;\\expand $f(x_0 + t) = \sum c_j t^j$};
-  \node[stepbox,draw=crimsonaccent!65,below=0.34cm of L1] (L2)
+  \node[stepbox,draw=strokegray,below=0.34cm of L1] (L2)
     {Solve $c_{3+j}$ recursively by dividing by $R_W$;\\denominator explodes to $R_W^{2k-1}$ ($\deg_X \sim bk$)};
-  \node[stepbox,draw=crimsonaccent!65,below=0.34cm of L2] (L3)
+  \node[stepbox,draw=strokegray,below=0.34cm of L2] (L3)
     {Cleared coordinate degree: $O(kD) = O(bk^2)$;\\3D Bezout cubes the blowup $\implies O(k^6)$};
-  \node[stepbox,draw=crimsonaccent,fill=crimsonaccent!12,below=0.34cm of L3] (L4)
+  \node[stepbox,draw=charcoal,fill=medtint,below=0.34cm of L3] (L4)
     {\textbf{Single chart:} $1.30 \times 10^{36}$ to $2.56 \times 10^{52}$\\
-    {\color{crimsonaccent}\textbf{$18$ to $34$ orders of magnitude over $\Bfull$}}};
+    {\color{charcoal}\textbf{$18$ to $34$ orders of magnitude over $\Bfull$}}};
 
-  \draw[arr,crimsonaccent] (L1.south) to (L2.north);
-  \draw[arr,crimsonaccent] (L2.south) to (L3.north);
-  \draw[arr,crimsonaccent] (L3.south) to (L4.north);
+  \draw[arr,strokegray] (L1.south) to (L2.north);
+  \draw[arr,strokegray] (L2.south) to (L3.north);
+  \draw[arr,strokegray] (L3.south) to (L4.north);
 
-  % Right column: Slicing from Infinity
-  \node[font=\small\bfseries\color{tealaccent},align=center] (Rtitle) at (4.15,0)
-    {Prefix Slicing from $X = \infty$ (This Work)};
-  \node[stepbox,draw=tealaccent!65,below=0.25cm of Rtitle] (R1)
-    {Expand $f(X) = c X^d + a_1 X^{d-1} + \dots$;\\leading face $F_0(c J_0) = 0$ splits or frees $c$};
-  \node[stepbox,draw=tealaccent!65,below=0.34cm of R1] (R2)
-    {Euler pivot $P(c)\,\ell_i$ has degree $\le b - 1$ in $c$;\\independent of $X$, with at most $2$ free gaps $s, t$};
-  \node[stepbox,draw=tealaccent!65,below=0.34cm of R2] (R3)
-    {Veronese filtration + bottom-$m$ Lagrange;\\word slicing cuts $8\times$ down to $(N/A)^3 \approx 3.15\times$};
-  \node[stepbox,draw=tealaccent,fill=tealaccent!12,below=0.34cm of R3] (R4)
-    {\textbf{Disjoint partition:} $\lfloor (9b/8) U^3 \rfloor = 2.61 \times 10^{17}$\\
-    {\color{tealaccent}\textbf{$O(k^3)$ scale: fits inside $\Bfull = 2.70 \times 10^{17}$}}};
+  \node[font=\small\bfseries\color{ink},align=center] (Rtitle) at (3.95,0)
+    {Infinity \& Moving Eval.\ (This Work)};
+  \node[stepbox,draw=charcoal,below=0.25cm of Rtitle] (R1)
+    {$X = \infty$: pivot $P(c)\,\ell_i$ has deg $\le b - 1$,\\independent of $X, k$, with $\le 2$ gaps $s, t$};
+  \node[stepbox,draw=charcoal,below=0.34cm of R1] (R2)
+    {Indeterminate $X$: slice $C$ by $f(X) = v$;\\$\deg C \le D^{l-1} \deg J$ saves a full factor $D$};
+  \node[stepbox,draw=charcoal,below=0.34cm of R2] (R3)
+    {Bottom-$m$ Lagrange + squeezed Veronese;\\word slicing cuts $8\times$ to $(N/A)^3 \approx 3.15\times$};
+  \node[stepbox,draw=ink,thick,fill=medtint,below=0.34cm of R3] (R4)
+    {\textbf{All pos.-dim.\ families:} $\le 27.73\Tunit$ ($b \le 30$)\\
+    {\color{ink}\textbf{Infinity partition:} $261.20\Tunit < \Bfull$}};
 
-  \draw[arr,tealaccent] (R1.south) to (R2.north);
-  \draw[arr,tealaccent] (R2.south) to (R3.north);
-  \draw[arr,tealaccent] (R3.south) to (R4.north);
+  \draw[arr,ink] (R1.south) to (R2.north);
+  \draw[arr,ink] (R2.south) to (R3.north);
+  \draw[arr,ink] (R3.south) to (R4.north);
 
   \begin{scope}[on background layer]
-    \node[draw=crimsonaccent,fill=crimsontint,rounded corners=4pt,inner sep=7pt,fit=(Ltitle)(L1)(L4)] {};
-    \node[draw=tealaccent,fill=tealtint,rounded corners=4pt,inner sep=7pt,fit=(Rtitle)(R1)(R4)] {};
+    \node[draw=strokegray,dashed,fill=paletint,rounded corners=4pt,inner sep=6pt,fit=(Ltitle)(L1)(L4)] {};
+    \node[draw=ink,thick,fill=lighttint,rounded corners=4pt,inner sep=6pt,fit=(Rtitle)(R1)(R4)] {};
   \end{scope}
 \end{tikzpicture}
-\caption{Geometric contrast between finite-anchor Hasse-Taylor lifting and infinity prefix slicing. Expanding at $X = \infty$ eliminates the $X$-degree factor inside the recursive pivot, dropping the cubic Bezout cost from $O(k^6)$ to $O(k^3)$.}
+\caption{Geometric contrast between finite-anchor Hasse-Taylor lifting and the dual infinity / moving-evaluation view. Eliminating $X$-degree blowup from the recursive pivot drops cubic Bezout costs from $O(k^6)$ to $O(k^3)$ and collapses every positive-dimensional family through $b = 30$ to $27.73\Tunit$.}
 \label{fig:infinity-vs-finite}
 \end{figure}
 
-When $H_d$ is nonzero, it fixes $c$ to at most $b$ roots, each carrying its multiplicity as a conserved capacity, and we translate $f \mapsto f - c X^d$ to lower the degree. When $H_d$ vanishes identically, the leading line is free and the first-order perturbation is controlled by the cubic indicial polynomial
+When $H_d$ is nonzero, it pins~$c$ to at most~$b$ roots, each carrying its multiplicity as conserved capacity, and translating $f \mapsto f - c X^d$ drops the degree. When $H_d$ vanishes identically, the leading line is free and first-order perturbations obey the cubic indicial polynomial
 \[
   I_i(c) \;=\; \nabla F_0(c J_0) \cdot J_i.
 \]
-Here is the crucial difference from a finite anchor. Every positive index $i$ with $I_i(c) \not\equiv 0$ solves $a_i$ linearly by dividing by $I_i(c)$, whose degree in $c$ is at most $b - 1$ and completely independent of~$X$ and~$k$. Because $I_0(c) = 0$ identically and $I_i(c)$ has degree at most~$3$ in~$i$, at most two positive indices $s < t$ can be permanent roots where $I_s \equiv I_t \equiv 0$. On such a two-gap line, $I_i(c)$ factors cleanly as $P(c)\, i(i - s)(i - t)$, leaving at most three free parameters $(c, a_s, a_t)$. Every higher coefficient $a_i$ lives in a filtered space whose degree grows linearly in $i$, rather than quadratically in $k$. Figure~\ref{fig:infinity-vs-finite} contrasts the two regimes side by side.
+Here is the geometric payoff. Every index $i \ge 1$ with $I_i(c) \not\equiv 0$ determines $a_i$ linearly by dividing by $I_i(c)$, whose degree in~$c$ is at most $b - 1$ and completely independent of~$X$ and~$k$. Because $I_0(c) = 0$ identically and $I_i(c)$ is cubic in~$i$, at most two positive indices $s < t$ can be permanent roots ($I_s \equiv I_t \equiv 0$). On a two-gap line, $I_i(c) = P(c)\, i(i - s)(i - t)$, leaving at most three free parameters $(c, a_s, a_t)$. Every higher coefficient $a_i$ lives in a filtered space whose degree grows linearly in~$i$, never quadratically in~$k$ (Figure~\ref{fig:infinity-vs-finite}).
 
-\paragraph{Why pure ODE theory is not enough.}
-Can classical algebraic differential geometry kill two-gap lines without ever consulting the received word? No. Vo and Zhang~\cite{VoZhang19} constructed the order-two equation $x y y'' - x (y')^2 + y y' = 0$, whose indicial polynomial at infinity vanishes identically and which admits $y = c x^n$ for all $c$ and all $n$. Likewise, modern differential Bezout and zero-counting theorems~\cite{Binyamini15a,BinyaminiSalant26,FLSLN26} either require finitely many solutions in a differentially closed field or count transcendental trajectories, whereas our Reed-Solomon candidates are algebraic polynomials in $L[X]$. Every concrete infinity bound must therefore couple the filtered parameter space at $X = \infty$ with the $A$-site agreement constraint against the received word.
+Pure differential algebra cannot finish the job without consulting the received word: Vo and Zhang~\cite{VoZhang19} constructed the order-two equation $x y y'' - x (y')^2 + y y' = 0$, which admits $y = c x^n$ for all $c$ and $n$, while differential Bezout theorems~\cite{Binyamini15a,BinyaminiSalant26,FLSLN26} either require finitely many solutions in a differentially closed field or count transcendental trajectories. Concrete list decoding must therefore pair the filtered parameter space with the $A$-site agreement constraint.
 
-\paragraph{The Universal Common-Hit Prefix Lemma.}
-A naive incidence bound on a three-dimensional parameter variety pays a factor of~$2$ per dimension (total $2^3 = 8\times$) when slicing by evaluation hits. For KoalaBear, where $N/A \approx 1.466$, the gap between $8\times$ and $(N/A)^3 \approx 3.151\times$ is the gap between missing $\Bfull$ by a factor of two and passing with room to spare. We capture the sharp $(N/A)^s$ factor in complete generality via two elementary ingredients, both formalized in Lean~4.
+\subsection{The Universal Common-Hit Prefix Lemma}
+\label{subsec:prefix}
 
-First, suppose a finite set $S$ of at least two distinct polynomials of degree at most~$d$ shares $m$ common hit sites $x_1, \dots, x_m$ against the word $w$. Necessarily $m \le d$. By Lagrange interpolation on the bottom $m$ coefficients $(a_d, \dots, a_{d-m+1})$ (the low-degree powers $1, X, \dots, X^{m-1}$), every remaining site evaluation $f(x) - w_x$ becomes an explicit affine-linear function of only the \emph{top} $d - m + 1$ coefficients $(a_0, \dots, a_{d-m})$. Second, by averaging over the remaining $N - m$ sites, at least one non-common site~$x$ captures a fraction $(A - m)/(N - m)$ of~$S$ while cutting the parameter variety properly. Because the top coefficients sit at the cheapest end of our infinity filtration (cost at most $d - m + 1$), the product of cut cost and inverse hit fraction satisfies
+A naive incidence bound on a three-dimensional parameter variety loses a factor of~$2$ per dimension ($2^3 = 8\times$) when slicing by evaluation hits. On KoalaBear, where $N/A \approx 1.466$, the gap between $8\times$ and $(N/A)^3 \approx 3.151\times$ is the difference between failing $\Bfull$ by a factor of two and clearing it with room to spare. We recover the sharp $(N/A)^s$ factor over any field via two elementary steps, both machine-checked in Lean~4.
+
+First, suppose a finite set~$S$ of at least two distinct polynomials of degree at most~$d$ shares $m$ common hit sites $x_1, \dots, x_m$ with the word~$w$. Necessarily $m \le d$. By Lagrange interpolation on the bottom $m$ coefficients $(a_d, \dots, a_{d - m + 1})$, every remaining site evaluation $f(x) - w_x$ becomes an affine-linear function of only the \emph{top} $d - m + 1$ coefficients $(a_0, \dots, a_{d - m})$. Second, averaging over the $N - m$ remaining sites finds a non-common site~$x$ capturing at least fraction $(A - m)/(N - m)$ of~$S$ while cutting the parameter variety properly. Because top coefficients sit at the cheapest end of the infinity filtration (cost $\le d - m + 1$), the product of cut cost and inverse hit fraction satisfies
 \begin{equation}
   \label{eq:prefix-ratio}
   \frac{N - m}{A - m} \cdot (d - m + 1) \;\le\; \frac{N(k + 1)}{A} \;=:\; U,
 \end{equation}
 uniformly for all $0 \le m \le d \le k < A \le N$.
 
-To turn~\eqref{eq:prefix-ratio} into a rigorous degree bound without assuming algebraic closure, characteristic zero, or projective smoothness, we introduce a \emph{squeezed Veronese filtration}. Given any multiplicative filtration $F_0 \subseteq F_1 \subseteq \dots$ on a $k$-algebra $R$ containing a finite generating set inside $F_M$ such that $V_{\lfloor n/M \rfloor} \subseteq F_n \subseteq V_{\lfloor n/M \rfloor + c}$ for the Veronese powers $V_r$ of that generating set, the filtered dimension and normalized mass $\Delta(Q)$ of every prime ideal $Q$ are well-defined directly from the ordinary affine Hilbert polynomial of the Veronese pullback. Multiplication by any proper cut $G \in F_t \setminus Q$ injects $F_{n - t}/(Q \cap F_{n - t})$ into the kernel of restriction at cost~$n$, proving $\sum_V \Delta(V) \le t\,\Delta(Q)$ across reduced codimension-one children~$V$. Inducting on dimension yields the engine behind every count in Sections~\ref{sec:barriers} and~\ref{sec:global}:
+To turn~\eqref{eq:prefix-ratio} into a rigorous degree theorem with zero characteristic, smoothness, or algebraic-closure hypotheses, we define a \emph{squeezed Veronese filtration}: a multiplicative filtration $F_0 \subseteq F_1 \subseteq \dots$ on a $k$-algebra~$R$ whose Veronese powers $V_r$ of a finite generating set in $F_M$ sandwich $V_{\lfloor n/M \rfloor} \subseteq F_n \subseteq V_{\lfloor n/M \rfloor + c}$. Filtered dimension and normalized mass $\Delta(Q)$ of every prime~$Q$ then follow directly from the ordinary affine Hilbert polynomial of the Veronese pullback, and any proper cut $G \in F_t \setminus Q$ obeys $\sum_V \Delta(V) \le t\,\Delta(Q)$ across codimension-one children~$V$. Inducting on dimension proves our foundational counting engine:
 
 \begin{theorem}[Universal Common-Hit Prefix Lemma; Lean~4 verified]
 \label{thm:prefix}
-Let $E$ be an arbitrary field (no characteristic or algebraic-closure assumption), let $Q$ be a prime ideal of filtered dimension $s$ and normalized mass $\Delta$ under a squeezed Veronese filtration, and let $T$ be a finite set of points on $V(Q)$ mapping to distinct polynomials of degree at most $d \le k$ that each agree with a word $w$ on at least $A > k$ of $N$ distinct sites. If the $i$-th leading coefficient $a_i$ lies in filtration level $F_{i + 1}$ (or admits a common cleared presentation of cost $i + 1$ nonvanishing on $T$), then
+Let $E$ be an arbitrary field, let $Q$ be a prime ideal of filtered dimension~$s$ and normalized mass~$\Delta$ under a squeezed Veronese filtration, and let $T$ be a finite set of points on $V(Q)$ mapping to distinct polynomials of degree at most $d \le k$ agreeing with a word~$w$ on at least $A > k$ of $N$ distinct sites. If each leading coefficient $a_i$ lies in filtration level $F_{i + 1}$ (or admits a cleared presentation of cost $i + 1$ nonvanishing on~$T$), then
 \[
   |T| \;\le\; \Delta \cdot U^s, \qquad U \;=\; \frac{N(k + 1)}{A}.
 \]
 \end{theorem}
 
-On KoalaBear at $70.65$~bits and $k = 134{,}920$, we have $U \approx 197{,}802$ and $U^3 \approx 7.74 \times 10^{15}$, so the full budget $\Bfull \approx 2.70 \times 10^{17}$ corresponds to a normalized cubic mass ceiling of $\Delta \approx 34.84$. Everything in the rest of this paper is a battle to keep total mass below $34.84$.
+On KoalaBear at $70.65$~bits and $k = 134{,}920$, we have $U \approx 197{,}802$ and $U^3 \approx 7.74\Tunit$, so the budget $\Bfull \approx 269.65\Tunit$ corresponds to a normalized cubic mass ceiling of $\Delta \approx 34.84$.
 
-\section{The Machine-Checked Lean~4 Architecture}
-\label{sec:lean}
+\subsection{Moving Evaluations: Eliminating Every Positive-Dimensional Family}
+\label{subsec:moving-eval}
 
-Formal verification is often treated as a polish applied after a proof is finished. In our project, building the Lean~4 formalization first acted as a structural stress test that reshaped the mathematics itself.
+Theorem~\ref{thm:prefix} shines at $X = \infty$, yet it cannot by itself tame positive-dimensional families of polynomial solutions living inside arbitrary equations of degree up to $b = 30$. A second, remarkably simple geometric idea solves that entire problem at once, uniformly across \emph{all} $W$-degrees $u \in \{1, 2, 3\}$.
 
-Our verified Lean~4 stack comprises $704$ distinct modules totaling $682{,}080$ lines of code: $702$ modules ($677{,}602$ lines of code) in the order-three benchmark repository plus $2$ dedicated scalar-closure modules ($4{,}478$ additional lines, sharing an upgraded hybrid scalar module). Every theorem reported in Tier~I of Table~\ref{tab:ledger} compiles cleanly under \code{lake build}, passes independent kernel checking via \code{lake env leanchecker}, and depends solely on the three standard Lean axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), with zero \code{sorry}, zero \code{admit}, and zero custom axioms. Appendix~\ref{app:repro} gives the exact eight-row module and theorem map. Here we describe the architecture in plain English, traced from top to bottom in Figure~\ref{fig:lean-map}.
+Suppose an irreducible variety $C$ of positive dimension $l > 0$ in the space of polynomial coefficients over $\overline{L}$ consists of solutions to~\eqref{eq:ode} whose separant $P = R_W$ does not vanish identically. Instead of mapping $C$ into jet space at a fixed received site~$x_0$, map a generic polynomial $f \in C$ to its jet at an \textbf{indeterminate~$X$} over $B = \overline{L}(X)$. Because the equation derivation
+\[
+  T \;=\; \partial_X + Z\partial_Y + 2E\partial_Z + 3W\partial_E, \qquad
+  \delta \;=\; P T - (T R)\partial_W
+\]
+determines every Taylor digit $f^{[i]}(X)$ rationally from $(Y, Z, E, W)$ with common cleared denominator of degree $D = 1 + 2nk$ ($n = b - 1$), this generic jet map is birational onto its image closure~$J$. Now adjoin a fresh transcendental value~$v$ over~$B$ and slice both $C$ and $J$ by the single moving hyperplane $f(X) = v$.
+
+Why is that moving hyperplane magic? On $C$, the linear form $f(X) = \sum_{i=0}^k c_i X^i$ is nonconstant (distinct polynomials take distinct values at the indeterminate~$X$) and vanishes on no component of $C$ at infinity over $\overline{L}$ (no nonzero constant vector kills $1, X, \dots, X^k$). By Hilbert-polynomial saturation, the $(l - 1)$-dimensional section $C \cap \{f(X) = v\}$ keeps \emph{exact} degree $\deg C$, while pulling back degree-$t$ functions on the section of $J$ to degree-$Dt$ functions on the section of~$C$ drops the exponent of~$D$ by one! Better still, we never specialize a generic parameter at a received label.
+
+Write $S'_b$ for the zero-separant surface charge and $F = N_{k+1}$ for the cleared numerator of the first unused Taylor coefficient at index $k + 1$ along $\delta / P$. By truncated Leibniz expansion through order $p - 1$ (valid since $bk < p$), a prime ideal off $P = 0$ containing~$F$ is $\delta$-invariant if and only if its open part consists of genuine degree-$k$ polynomial trajectories. Combining this correspondence with the moving hyperplane yields one of the cleanest theorems in our paper:
+
+\begin{theorem}[Moving-Evaluation Degree Bound and Positive-Dimensional Family Closure]
+\label{thm:moving-eval}
+Let $C$ be an irreducible closed variety of positive dimension $l > 0$ in polynomial coefficient space over $\overline{L}$ whose generic jet map at indeterminate~$X$ is birational onto its image closure~$J$ with rational inverse of common degree $D \ge 1$. Then
+\begin{equation}
+  \label{eq:moving-deg}
+  \deg C \;\le\; D^{l - 1} \deg J,
+\end{equation}
+and $C$ contributes at most $3^l \deg C$ accepted candidates. Across every $5 \le b \le 30$, every $W$-degree $u \in \{1, 2, 3\}$, every height $201 \le h \le 3{,}849$, and every threshold $70.65$ to $71.00$~bits (with $n = b - 1$ and $D = 1 + 2nk$):
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.10em]
+  \item \textbf{Vanishing unused numerator ($F \equiv 0$ on $R$).} The \emph{entire} accepted list satisfies $|L| \le S'_b + 27 b D^2 \le 55.27\Tunit$ at $70.65$~bits ($55.29\Tunit$ at $71.00$~bits, $> 214\Tunit$ slack).
+  \item \textbf{Proper unused numerator ($F \not\equiv 0$ on $R$).} Every zero-separant solution together with \emph{every} member of every positive-dimensional polynomial family (every true surface and every true curve) satisfies
+  \[
+    |L_{\mathrm{noniso}}| \;\le\; S'_b + b D(12 D + 3 n) \;\le\; 27.71\Tunit \quad \text{at $70.65$~bits} \quad \big(27.73\Tunit \text{ at $71.00$~bits}\big).
+  \]
+  Consequently, $241.94\Tunit$ ($241.91\Tunit$ at $71.00$~bits) of pure allowance remains strictly for \textbf{isolated nonzero-separant points}.
+\end{enumerate}
+\end{theorem}
+
+The curve half of Item~2 hides a lovely commutative-algebra gem. On $R$, the intersection $R \cap V(F)$ splits into surfaces of total degree (counted with local lengths) at most $bD$. Discard components in $P = 0$. Any $\delta$-invariant surface is a true surface and costs at most $9 b D^2$ by~\eqref{eq:moving-deg}. At the generic prime of any \emph{non-invariant} surface off $P = 0$, $R$ is smooth ($P \neq 0$), so its local ring is a discrete valuation ring with uniformizer~$t$ and $F = (\text{unit}) \cdot t^m$ ($m \le bD \le 2.35 \times 10^8 < p$). Because the prime is not invariant, $\delta t$ is a unit; differentiating $m$ times lowers valuation by one at each step, so $\delta^m F$ cuts the surface properly at degree at most $D + m n$. Every true curve outside the true surfaces lies in one of these proper cuts, contributing total degree at most $b D(D + n)$ and at most $3 b D(D + n)$ candidates by~\eqref{eq:moving-deg}.
+
+\subsection{Breaking Infinity Barriers: Omitted Slots, Localization, and Pole Trading}
+\label{subsec:infinity-engine}
+
+Alongside moving evaluations, three sharp ideas complete our local machinery at $X = \infty$:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.14em]
+  \item \textbf{Omitted-slot local translation ($5/2 \to 13/6$).} On a two-gap free leading line $I_i(c) = P(c)\,i(i - s)(i - t)$, assigning independent pole allowances $(D', B, C)$ on $\PP^1_c$ hits a genuine wall at $(s, t) = (1, 2)$ and $b = 30$: an explicit irreducible $(30, 6, 4, 2)$ equation with $P(c) = c^{29} - 1$ forces $\Delta \ge 36.21$ and a bound $\ge 280.27\Tunit > \Bfull$ for \emph{every} independent pole divisor. Continuing the infinity recurrence one slot past the degree of~$f$ gives the \emph{omitted-slot equation} $a_{d+1}(c, u, v) = 0$. Either $a_{d+1} \not\equiv 0$ (giving a free proper cut that multiplies $5/2$ by $(k + 2)/U \le 13/15$), or $a_{d+1} \equiv 0$ identically, which forces a local translation $u' = u + g(z)$ at each pole $z = 0$ of $P(c)$ dropping the local pole sum from $2m$ to $5m/3$. Filtering by the largest monomial in $(u, v)$ makes leading terms translation-invariant, combining incompatible local shifts without patching. This cuts the $(1, 2)$ coefficient from $5/2$ to $13/6$, drops the barrier equation from $280.27\Tunit$ down to $194.00\Tunit$, and packs all regular pairs plus a uniform $U^3 / 24$ singular-root reserve into \textbf{one disjoint partition} $\le \lfloor (9b/8) U^3 \rfloor = 261.20\Tunit$ ($262.69\Tunit$ at $71.00$~bits).
+  \item \textbf{Single-charge localization and pole trading.} Naive multiplicative cut bounds fail badly on nonmonic singular subtrees (driving raw losses past $40 U^3$ or $70 U^3$ on explicit $(30, 6, 4, 2)$ equations). Splitting a nonunit base factor $S(z)$ of cost~$q$ once into the open graph $Z^+ = \{(z, w) : w S(z) = 1\}$ and closed zero locus $Z^0 = Z \cap V(S)$ pays a single factor $(1 + q/\sigma)$ on $Z^+$, after which monic cancellation costs zero. Similarly, at a root~$r$ of $P(c)$ of multiplicity~$m$ where the shifted leading form vanishes to order $K \in [2, m + 1]$, reduced regular pole order transfers directly into the singular subtree reserve $L_r \ge \frac{m}{24} + \max(0, \frac{3(K - 2)}{4} - \frac{m}{6})$ at zero global cost, boosting $P(c) = c^{29}$ by $753\times$.
+  \item \textbf{Unified centered descent and Newton polygons.} Fusing pole-divisor filtrations with centered scalar descent pushes the global gap-pair cutoff to $B = 19$ ($265.21\Tunit$ at $b \le 30$; $B = 2$ empty at $b = 5$, $223.05\Tunit$), while Cano and Fortuny Ayuso's higher-order Newton polygon descent~\cite{CanoFortuny25} plus Riemann-Roch pole accounting closes all pure-power singular covers ($d_Q = 1$, $b \le 30$), all double roots with $d_Q \le 20$, and all triple roots with $d_Q \le 13$.
+\end{itemize}
+
+\section{Taming Isolated Solutions}
+\label{sec:isolated}
+
+Theorem~\ref{thm:moving-eval} transforms the entire concrete problem: through degree thirty and across all $W$-degrees, no vanishing-numerator equation and no positive-dimensional polynomial family survives. Only \textbf{isolated nonzero-separant points} remain. Counting finite isolated sets is fundamentally harder than counting families because a moving hyperplane no longer drops their dimension. We attack isolated points from four complementary directions: paired physical-rank cancellation, Nakayama-length differential cuts, derivative-weight cones with Jacobian variational flows, and projective Wronskian elimination.
+
+\subsection{Paired Physical Rank and Uniform Top-Layer Cuts}
+\label{subsec:paired-rank}
+
+How do we force a low-degree auxiliary equation $Q$ on the actual list of accepted candidates without assuming generic smoothness? Evaluate a box $\mathcal{B}$ of jet monomials directly on the surviving list. If no nonzero $Q \in \mathcal{B}$ outside the ideal $\langle R \rangle$ vanishes on the list, primitivity forces every kernel vector to be a multiple of~$R$ from the cofactor box $\mathcal{C}$, giving global rank at least $n M - k d$ on columns of weight below~$M$ ($n = |\mathcal{B}| - |\mathcal{C}|$).
+
+At any site~$x$ with received word value~$w_x$, substitute the triangular physical shift
+\begin{equation}
+  \label{eq:shift}
+  Y \;=\; w_x + t Z - t^2 E + t^3 W + t^4 \eta, \qquad X \;=\; x + t,
+\end{equation}
+leaving $(Z, E, W, \eta)$ independent, and let $s_x$ be the exact $t$-order of $R$ after~\eqref{eq:shift}. Even when the horizontal specialization $H_x(Z, E, W) = R(x, w_x, Z, E, W)$ vanishes identically ($s_x \ge 1$), expanding $Y^i$ via truncated shifts produces a triangular basis with distinct initial monomials. Filtering $\mathcal{B}$ by nested degrees $(D, B, C, J)$, mixed degrees ($e + 2j \le C$, weighting $E^2$ and $ZW$ equally), or four additive caps $(D, B, C, T)$ bounds local rank cleanly with zero initial-ideal assumption.
+
+One extra refinement unlocks degrees nine, ten, and the full degree-$30$ top-layer ladder: \textbf{paired matched-grade cancellation}. On each translated homogeneous degree and Laurent-charge grade, naive upper bounds on $\mathcal{B}$ and lower bounds on $\mathcal{C}$ pay overlapping triangular-completion errors twice. Multiplying the cofactor grade by a tiny auxiliary monomial in $(Z - 1, E, W)$ (such as $(Z - 1)E^u$ for odd derivative weight) embeds its exact triangular pivots directly inside the matching input grade, cancelling the shared error before summing over sites.
+
+When the global-vs-local rank comparison produces a coprime equation $Q \in \mathcal{B}$, we must still intersect $R = 0$ with $Q = 0$ without blowing up the budget. Ordinary Bezout intersection $T_{b, D} = \lfloor b D L_b^2 \rfloor$ fails at $b = 30, D = 800$ ($3.17 \times 10^{18}$) because it weights all jet slots equally. Lifting the indeterminate-$X$ Taylor recursion over $\overline{L(X)}$ via the \emph{translated power-pullback cover} $Y_l = \lambda_l + z_l^{1 + la}$ ($0 \le l \le 3$, $w = 1 + 3a < p$, $d_a = b - 1 + (R_{\mathrm{der}} - 3)a$, $c = 2 d_a + a$) yields the weighted intersection price
+\begin{equation}
+  \label{eq:W8}
+  \left\lfloor
+    \frac{(b + R_{\mathrm{der}} a)(D + a T_{\mathrm{aux}})\, N^2 (w + c k)^2}{A^2 (1 + a)(1 + 2a)(1 + 3a)}
+  \right\rfloor,
+\end{equation}
+slashing the degree-$30$ proper-intersection cost \textbf{$14.5\times$} ($3.17 \times 10^{18}$ down to $219\Tunit$) and cutting the unrestricted fallback \textbf{$19.5\times$} ($4.53 \times 10^{22}$ to $2.32 \times 10^{21}$ at $70.65$~bits).
+
+Pairing matched-grade rank with~\eqref{eq:W8} and received-value layer equations closes broad global regimes across all $11 \le b \le 30$:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.12em]
+  \item \textbf{Uniform top-layer $H_0$ ladder and $200$ order limits ($11 \le b \le 30$).} Let $s = \min(s_x, b - H_0)$ be the capped site order. Extracting the one-degree-below-top coefficient $[t^{h-1} Z^{z+h-1} E^e W^j]$ ($h = b - H_0$) yields a linear received-value relation $h F(x) w_x + G(x) = 0$ ($\deg G \le K + 12$), forcing every candidate save at most one to have at least $A - K - 12 = 43{,}537$ hits of order strictly below~$h$. Combined with paired $(D, T) = (800, 344)$ rank envelopes across $66$ lengths, this unconditionally seals every equation across \textbf{all heights and scores $70.65$ to $71.00$} whenever:
+  \[
+    \begin{array}{@{}ll@{\qquad\quad}ll@{}}
+      11 \le b \le 14, & H_0 \ge 4 \;\;(\le 108.23\Tunit), &
+      22 \le b \le 25, & H_0 \ge 7 \;\;(\le 167.37\Tunit), \\[0.12em]
+      15 \le b \le 17, & H_0 \ge 5 \;\;(\le 110.41\Tunit), &
+      26 \le b \le 29, & H_0 \ge 8 \;\;(\le 204.68\Tunit), \\[0.12em]
+      18 \le b \le 21, & H_0 \ge 6 \;\;(\le 139.13\Tunit), &
+      b = 30, & H_0 \ge 9 \;\;(\le 202.00\Tunit).
+    \end{array}
+  \]
+  Across $11 \le b \le 30$ and $3 \le r \le 12$, the same envelope certifies \textbf{$200$ explicit physical-order limits}, unconditionally closing $b = 30$ at $202.00\Tunit$ whenever $\sum_x s \le 5{,}635{,}694$ regardless of top support, while lower-layer received-value cuts also seal $H_1 \ge 11$, $H_2 \ge 12$, $H_3 \ge 13$, and $(H_0 = 8, H_1 \ge 10)$ at $214.75\Tunit$ ($215.57\Tunit$ at $71.00$).
+  \item \textbf{Fourth-digit and quadratic 2D late pivots ($b \le 30$).} Writing $G = t^{-s_x}\bar{R} = \sum_{q \ge 0} t^q G_q$, scalar $[\eta]G_0 \neq 0$ with $\operatorname{wt} G_q \le 4 + 3q$ closes any $b \le 30$ below $\Bfull$ once $M \ge 95{,}696$ ($70.65$) or $96{,}167$ ($71.00$) sites pass. When $[\eta]G_0 = 0$, a nonvanishing late binomial pivot drops recursion to two digits $(c_1, c_2)$ and \textbf{quadratic per-site cost $\lfloor 9 U^2 / 2 \rfloor$}, sealing \emph{any} $b \le 30$ from just $M = N - A + 1$ sites ($83{,}337$ at $70.65 \implies 14.67\Tunit$; $83{,}676$ at $71.00 \implies 14.79\Tunit$).
+\end{itemize}
+
+\subsection{Nakayama-Length Differential Cuts and Per-Curve Witnesses}
+\label{subsec:nakayama}
+
+Even when paired rank does not force a global auxiliary equation, what would it actually take to close the remaining isolated nonzero-separant points at $b = 30$? Surprisingly little. We prove a general differential-cut analogue of Theorem~\ref{thm:moving-eval} for isolated points, relying on an elementary local lemma that requires \textbf{no smoothness and no simple-root assumption}.
+
+\begin{lemma}[Nakayama Local Derivative Cut]
+\label{lem:nakayama}
+Let $A$ be a finite-type domain over $B = \overline{L}(X)$ equipped with a derivation~$\delta$ (allowed to differentiate coefficients). Let a nonzero element $H \in A$ vanish at a height-one prime~$q$, and let $m = \operatorname{length}_{A_q}(A_q / H A_q)$. If $q$ is not $\delta$-invariant and $m < p$, then at least one of $\delta H, \delta^2 H, \dots, \delta^m H$ does not belong to~$q$.
+\end{lemma}
+
+The proof takes five lines. Because $q$ is not invariant, pick $t \in q$ with $\delta t$ a unit in $A_q$. In the Artinian local quotient $A_q / H A_q$ of length~$m$, Nakayama's lemma forces strict decrease of successive powers of the maximal ideal, so $t^m = H u$ locally for some $u \in A_q$. Applying $\delta^m$ by Leibniz's rule sends the left side to $m! (\delta t)^m \not\equiv 0 \pmod{q}$ (since $m < p$), so at least one $\delta^i H$ ($1 \le i \le m$) must avoid~$q$.
+
+Applying Lemma~\ref{lem:nakayama} along $\delta = P T - (TR)\partial_W$ replaces one $O(k)$ Taylor evaluation cut by a differential cut of \emph{$k$-independent} degree $d + mn$, while local length automatically pays for repeated components. Even better, the second half of Theorem~\ref{thm:nakayama} needs no common equation~$Q$ at all: different nonstable curves $C$ in the $F = N_{k+1}$ prolongation may be detected by completely different local polynomials~$g$!
+
+\begin{theorem}[Differential Cuts and Individual Curve Witnesses for Isolated Points]
+\label{thm:nakayama}
+Work on the nonzero-separant chart with $F = N_{k+1} \not\equiv 0 \pmod{R}$, $n = b - 1$, $D = 1 + 2nk$, and $L_0 = N D / A$, after reserving Theorem~\ref{thm:moving-eval}'s $27.73\Tunit$ charge for zero separants and positive-dimensional families.
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.10em]
+  \item \textbf{Single proper auxiliary equation.} Suppose $Q \in B[Y, Z, E, W]$ of total jet degree~$d$ ($bd < p$) is coprime to~$R$ and vanishes on a set $I$ of isolated nonzero-separant solutions. Let $e$ be the degree-times-length sum of $\delta$-invariant surfaces of $R \cap V(Q)$ off $P = 0$. Then
+  \begin{equation}
+    \label{eq:iso-cut}
+    |I| \;\le\; \big\lfloor (b d - e)(d + n) L_0 + e D(D + n) \big\rfloor.
+  \end{equation}
+  At $b = 30$ (all heights and scores through $71.00$~bits), a single proper~$Q$ of degree $d \le 131$ closes the full list ($268.39\Tunit$) with unknown~$e$, rising to $d \le 26{,}472$ ($269.64\Tunit$) when $e = 0$. If $R, Q, \delta Q$ cut properly in succession off $P = 0$, the isolated cost drops to $b d (d + n)\max(D, d + 2n)$, closing $b = 30$ for $d \le 32{,}086$ (and $d \le 200{,}501$ if every occupied curve is nonstable).
+  \item \textbf{Individual nonstable curve witnesses (no common $Q$).} Using the sharpened clearing degree $D_1 = 1 + n(k - 2)$ for linear~$W$ (Theorem~\ref{thm:sharpness}) and $D_2 = 1 + n(2k - 5)$ for $u \ge 2$, every isolated point lies on some nonstable curve~$C$ (of ordinary degree~$h_C$) from the $F, \delta^m F$ cuts of Theorem~\ref{thm:moving-eval}. Let $e_C$ be the least degree of a polynomial $g$ in the prime of~$C$ with $\delta g$ outside that prime (always $e_C \le h_C$ when $h_C < p$, via separable plane projections). Then every occupied curve~$C$ carries at most $h_C (e_C + n)$ isolated points. At $b = 30$, a weighted mean witness degree $e_C \le 102$ (arbitrary~$u$, $268.38\Tunit$), $e_C \le 533$ (linear~$W$, $269.31\Tunit$), or $e_C \le 86{,}249$ / $43{,}908$ (three-slot $r = 4, 5$ cones) seals the entire list.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:nakayama} is strictly conditional: neither the existence of a degree-$131$ auxiliary~$Q$ nor a degree-$102$ local curve witness is proved unconditionally for arbitrary $b = 30$ equations. Its value is diagnostic: it measures precisely how thin the gap to complete isolated-point closure has become.
+
+\subsection{Derivative-Weight Cones and Jacobian Variational Flows}
+\label{subsec:cones}
+
+When $R$ is linear in~$W$ and its separant $P$ contains no~$E$, we write $R = P(X, Y, Z) W - V(X, Y, Z, E)$ and work directly on affine three-space $(Y, Z, E)$ with the cleared derivation
+\[
+  \delta \;=\; P\partial_X + P Z \partial_Y + 2 P E \partial_Z + 3 V \partial_E, \qquad
+  N_i \;=\; P^{i - 2} (\delta / P)^i Y / i!.
+\]
+Every monomial $Y^y Z^z E^e$ carries total degree $T = y + z + e$ and derivative weight $J = z + 2e$. Crucially, even when $r = 5$ (so $m = r - 2 = 3$), differentiating $V$ raises $e$ by at most~$1$ because $V$ has $E$-degree at most~$2$. The sharp one-step increment polytope is therefore
+\begin{equation}
+  \label{eq:cone}
+  T \;\le\; n, \qquad J \;\le\; m, \qquad e \;\le\; 1 \qquad (n = b - 1,\; m = r - 2),
+\end{equation}
+with normalized volume $M_4 = 6n - 6$ at $r = 4$ and $M_5 = 12n - 18$ at $r = 5$. When $N_{k+1} \not\equiv 0$, removing true surfaces and curves via Theorem~\ref{thm:moving-eval}, slicing the squarefree remainder~$F$ by $G = \delta F$ and $H = \delta G$, and charging thick curves of local length $\ge 2$ via Vandermonde common-hit cuts yields the unconditional total bound
+\begin{equation}
+  \label{eq:flow-bound}
+  S'_b + \max\!\Big\{27 D^2,\; 9 D^2 + 3 D(D + n) + \big\lfloor M (k + 1)(k + 2)(k + 3) \big\rfloor\Big\}
+  \qquad \big(D = n(k + 1)\big).
+\end{equation}
+
+What happens at derivative weight $r = 3$, where $P = P(Y)$ and $V = (a(Y)Z + d(Y))E + \sum_{j=0}^3 g_j(Y)Z^j$, if $N_{k+1} \equiv 0$ identically? Freezing~$X$ turns the top-weight derivation into a genuine polynomial trajectory $y(T)$ of degree $n \le k$ whose three-by-three initial-value Jacobian determinant $\mathrm{JF} = \det \partial(y, y', y''/2)/\partial(Y, Z, E)$ satisfies the variational law
+\begin{equation}
+  \label{eq:jacobian-flow}
+  P(y)\, y''' \;=\; 3 a(y)\, y' y'' + 6 g_3(y)\, (y')^3, \qquad
+  \frac{\mathrm{JF}'}{\mathrm{JF}} \;=\; \frac{3 a(y)\, y'}{P(y)}.
+\end{equation}
+Comparing Laurent orders at each of the $s$ distinct simple roots of~$P$ forces $s n - (n - 1) \le \deg \mathrm{JF} \le 3n - 3$, hence \textbf{at most $s \le 3$ simple roots}. Meanwhile, every repeated root of~$P$ of multiplicity $h \ge 2$ raises pole order by at most $h/2$ per step, halving its denominator to $P_s^i P_r^{\lceil i/2 \rceil}$. Integrating the resulting squeezed Veronese region caps total mass at \textbf{$99/4$}, sealing \emph{every} actual weight-$3$ equation all the way to $b = 30$. At weight~$4$, the same variational law extends to $\mathrm{JF}'/\mathrm{JF} = 3 V_E / P$, forcing resonant critical degree $i = j + 2$ and determinant order $2 j$ in the proportional leading case while Theorem~\ref{thm:moving-eval} absorbs the vanishing-numerator branch directly.
+
+\begin{theorem}[Unconditional Derivative-Weight Cones and Restricted Tilts]
+\label{thm:cones}
+Across all heights $201 \le h \le 3{,}849$, all words, and all thresholds $70.65$ to $71.00$~bits, every primitive irreducible equation~\eqref{eq:ode} satisfies:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.08em]
+  \item \textbf{Weight~$3$ through $b = 30$:} $|L| \le 231.34\Tunit$ at $70.65$~bits ($232.22\Tunit$ at $71.00$, $> 37\Tunit$ slack).
+  \item \textbf{Weight $\le 4$ through $b = 20$:} $|L| \le 268.59\Tunit$ at $70.65$~bits ($268.60\Tunit$ at $71.00$, $+1.05\Tunit$ slack).
+  \item \textbf{$EW$-free weight $\le 5$ through $b = 11$:} $|L| \le 251.63\Tunit$ uniformly through $71.00$~bits ($+18.02\Tunit$ slack).
+  \item \textbf{Tilted cones to $b = 30$:} Adding support condition $B + 8(j - 2)_+ \le 30$ (every monomial of jet degree~$B$ and derivative weight~$j$) or taking $P = P(X, Y)$ with $V$ linear in~$E$ ($\deg_Z V_E \le 1$) extends $r = 4$ closure all the way to $b = 30$ (at $193.54\Tunit$ in the linear-$E$ case).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Logarithmic Derivatives, Wronskians, and Named Adversaries}
+\label{subsec:wronskian}
+
+Four concrete irreducible degree-$30$ adversaries defeated pure infinity and single-tail-cut bounds during our research: a moving-center equation $M_1$ (raw loss $> 40 U^3$), a triple-root cover $M_2$ ($276\Tunit$ at $1\times$), a whole singular line $M_3$ mixing $(T, U)$ with $1 + c^{28}$ ($290\Tunit$ at $1\times$), and a delayed-tail equation $R_{\mathrm{delay}}$ whose first nonzero formal tail occurs past $n_0 = 3{,}062{,}531 > 22k$. Every single one collapses to \textbf{at most one polynomial solution}, even \emph{before} imposing the received word.
+
+For $M_1$ and $M_2$, the cleared quotient $P^6 (g/P)^{[3]}$ has exact order~$2$ at any simple root of~$P$ where $g \neq 0$, whereas every other term has order~$0$ or $\ge 6$, forcing $g$ to vanish at all $A > k$ roots of~$P$ and hence $g \equiv 0$. For $M_3$ and $R_{\mathrm{delay}}$, writing $T + Z + E = 0$ with $X^e \mid T$, $Z = \prod B_j^{q_j}$, and $\deg E \le d$, applying the logarithmic-derivative annihilator $\mathcal{D}(V) = B V' - C V$ kills~$Z$ and forces both $\mathcal{D}(E)$ and $\mathcal{D}(T)$ to vanish whenever $d + \sum \deg B_j < e$.
+
+Homogenizing evaluated cores $C_i(f)$ of $R = \sum_{i=1}^s C_i^m H_i$ ($s \ge 3$) to binary forms of degree~$ak$ removes the power-of-$X$ gap completely:
+
+\begin{theorem}[Projective Wronskian Circuit Elimination]
+\label{thm:wronskian}
+Suppose $R = \sum_{i=1}^s C_i^m H_i$ ($s \ge 3$) is coprime to every $C_i, H_i$ (and to every pair sum when $s$ is even), and on every solution with all terms nonzero the homogenized common divisor of every triple of cores $C_i(f)$ has degree at most~$G$ satisfying
+\begin{equation}
+  \label{eq:T1}
+  b \;\ge\; s\big(h + (s - 2)a\big), \qquad (m - t + 2)(t a k - G) \;>\; (t - 1)(b k - t + 2) \quad (3 \le t \le s).
+\end{equation}
+Then no minimal linear dependence of $t \ge 3$ terms can occur: all terms cancel in pairs, and a logarithmic-derivative Taylor chart bounds the entire list across all $421$ verified profiles through $b = 30$ by $52.65\Tunit$ at $70.65$~bits ($52.85\Tunit$ at $71.00$~bits).
+\end{theorem}
+
+Any $r = t - 1$ terms of a minimal circuit form a basis whose binary Wronskian has projective degree $r(bk - r + 1)$ yet vanishes to order at least $(m - r + 1)(t a k - G)$, contradicting~\eqref{eq:T1}. Companion criteria extend this to arbitrary distributed-vanishing remainders ($236.91\Tunit$) and singular leading lines with nonconstant multipliers ($244.11\Tunit$ at $b = 30$).
+
+\section{What We Close Unconditionally, and What Is Provably Sharp}
+\label{sec:closed-sharp}
+
+Putting our global rank, moving-evaluation, cone, and resultant machinery to work yields complete unconditional closure across every degree through nine, full quadratic- and cubic-$W$ closure at degree ten, and unrestricted degree-ten closure through height $2{,}001$, paired with four exact sharpness theorems showing precisely where individual methods hit bedrock.
+
+\subsection{Complete Closure Through Degree Nine and Breakthrough at Degree Ten}
+\label{subsec:degrees5to10}
+
+Climbing from degree five to degree ten follows a single recurring pattern: assume an oversized list, use paired physical-rank boxes to force a large summed order $\sum_x s$, apply successive Hasse $Y$-polars and local prime-field row reductions to shrink the surviving support down to a handful of monomials, and contradict the order floor via grouped Sylvester resultants, rational-root adaptive lengths, and corrected trace or cubic invariants.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.14em]
+  \item \textbf{Quintics ($b = 5$, $239.35\Tunit$) and sextics ($b = 6$, $196.86\Tunit$).} Nested four-cap rank $(800,\allowbreak 213, 112, 74)$ with variable site shortening closes every quintic unconditionally. At $b = 6$, cubic-$W$ and quadratic-$W$ fall to local shift identities and translation invariants $D = 4 a_2 a_0 - a_1^2$ and $G = 8 a_4(a_2 - T) - 3 a_3^2$ ($18.86\Tunit$); linear-$W$ falls to our mixed-degree box $\mathcal{B}(800, 221, 156)$ ($e + 2j \le C$) and minimal-hit deficit peeling.
+  \item \textbf{Degree~$7$ ($267.97\Tunit$) and octics ($b = 8$, $259.58\Tunit$).} At $b = 7$, local elimination and rational center $u_* = -a_4/(5 a_5)$ seal $u \ge 2$ ($31.72\Tunit$), adaptive two-polar rank seals actual weight $\ge 4$ ($189.47\Tunit$), and variable-pivot clearing with reduced-weight covers seals weight $\le 3$. At $b = 8$, cubic-$W$ ($49.39\Tunit$) and quadratic-$W$ ($74.18\Tunit$) fall to three-polar rank, while linear-$W$ falls via depth-$8$ simultaneous-polar trees, an $EW$ resultant, a corrected fourth polar for $Y^6 E^2$, and the three-coordinate chart.
+  \item \textbf{All degree-$9$ equations ($b = 9$, $242.70\Tunit$, $+26.95\Tunit$ slack).} Two paired matched-grade rank boxes ($(900, 335, 230, 380)$ at $54.44\Tunit$ and $(4050, 1724, 1149, 1724)$ at $242.70\Tunit$ / $243.62\Tunit$) lift the $(c, r) = (3, 5)$ order-sum cutoff to $1{,}679{,}482$. For quadratic-$W$, grouping $Q = C \prod F_i^{r_i}$ by multiplicity and verifying simultaneous Sylvester-resultant certificates across all $33$ patterns ($\deg_Y Q \in \{5, 6, 7\}$) caps $\sum s \le 1{,}620{,}042 < 1{,}630{,}000$, sealing all $u = 2$ nonics at $86.94\Tunit$ (cubic-$W$: $72.67\Tunit$). For linear-$W$, $g = 1$ closes at $222.27\Tunit$, $EW$-free $g \ge 2$ falls to Theorem~\ref{thm:cones} ($216.09\Tunit$), and with $EW$ present, the corrected sextic excludes degree~$7$, rational-root adaptive lengths clear repeated linear factors ($54.44\Tunit$), and on the surviving squarefree quintic ($H = 5$), the corrected trace identity $q_3 + D = 10 a(w - u)^2$ forces the root mean~$u$ to be a rational root of~$F$ and caps $\sum s \le 1{,}679{,}481 < 1{,}679{,}482$.
+  \item \textbf{Degree-$10$ breakthrough: all quadratic-$W$ ($106.11\Tunit$) and unrestricted through $h = 2{,}001$ ($239.48\Tunit$).} Cubic-$W$ decics already close at $102.03\Tunit$ ($102.42\Tunit$ at $71.00$; cubic-$W$ also closes $b = 11$ at $246.48\Tunit$). For quadratic-$W$ decics, paired $(1500, 635, 1145)$ rank forces $\sum s > 1{,}862{,}500$ and strips $W^2$ down to $Q(X, Y) W^2$ ($\deg_Y Q \le 8$). On the hardest degree-$8$ case, the corrected cubic $L = Q^{[5]} + B^{[4]} + C^{[3]}$ splits the problem cleanly: when $L$ is squarefree, its discriminant resultant finishes all eight patterns; when $L$ has a repeated root $(Y - u)^2(Y - g)$, the top four coefficients and first five vanishing conditions at a received value determine the specialized octic uniquely as $(z - a)^5(z^3 + (5a - \frac{8}{3}\delta)z^2 + \dots)$, forcing either order-$5$ alignment at~$u$ (defeated by adaptive lengths) or two rational evaluations $Q(X, u), Q(X, g)$ whose simultaneous resultant caps $\sum s \le 1{,}861{,}966 < 1{,}862{,}500$, sealing \textbf{all quadratic-$W$ decics across all $3{,}649$ heights and all scores through $71.00$ at $106.11\Tunit$ ($+163.54\Tunit$ slack)}.
+
+  For linear-$W$ decics, polar reduction leaves only weight~$5$ with $F = [EW]R$ of $Y$-degree $5$ through~$8$ (lower weights and $EW$-free fall to Theorem~\ref{thm:cones}). Across all $55$ factor-multiplicity patterns of~$F$, grouped resultants, adaptive rational-root lengths, two-mean tests, and squared-cubic cuts seal \textbf{$44$ of $55$ patterns through full height $h = 3{,}849$ at $70.65$~bits} ($42$ of $55$ at $71.00$), and seal \textbf{all $55$ patterns unconditionally through $h = 2{,}001$ at $70.65$~bits ($239.48\Tunit$, $+30.17\Tunit$ slack) and $h = 1{,}572$ at $71.00$~bits ($237.18\Tunit$, $+32.47\Tunit$ slack)}. The first pattern failing past $h = 2{,}001$ is the squarefree degree-$8$ pattern $8{\times}1$. Even there, rational translation around the root~$u$ of the affine polar $U = B^{[4]} + 2 C^{[3]}$ rules out every $U \not\equiv 0$ equation through at least $h = 3{,}639$ at $70.65$~bits ($3{,}166$ at $71.00$), pinpointing the sole first unresolved case to $8{\times}1$ with $U \equiv 0$ (which still forces $3 B^{[3]} + 8 C^{[2]} + 18 D^{[1]} = 0$).
+\end{itemize}
+
+\begin{theorem}[Summary of Unconditional Degree Closures]
+\label{thm:uncond-summary}
+Let $R$ be primitive and irreducible in the KoalaBear cap window across all $N = 2^{18}$ sites and thresholds $178{,}469 \le A \le 178{,}808$ ($70.65$ to $71.00$~bits), with no hypothesis at infinity, on horizontal specializations, or on isolation:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.06em]
+  \item \textbf{Degrees $b \le 9$ (full height $h \le 3{,}849$):} $b \le 4$ sealed in Lean~4; $b = 5, 6, 7, 8, 9$ sealed at $239.35\Tunit$, $196.86\Tunit$, $267.97\Tunit$, $259.58\Tunit$, and $242.70\Tunit$ ($70.65$~bits), and at most $269.50\Tunit$ through $71.00$~bits.
+  \item \textbf{Degree $10$ (decics):} all $u = 2$ ($106.11\Tunit$) and all $u = 3$ ($102.03\Tunit$ / $102.42\Tunit$) sealed across all $3{,}649$ heights; unrestricted $b = 10$ sealed through $h = 2{,}001$ at $70.65$~bits ($239.48\Tunit$) and $h = 1{,}572$ at $71.00$~bits ($237.18\Tunit$).
+  \item \textbf{Degrees $11$ through $30$:} all $u = 3$ at $b = 11$ ($246.48\Tunit$), all $r \le 3$ through $b = 30$ ($231.34\Tunit$), all $r \le 4$ through $b = 20$ ($268.59\Tunit$), all $EW$-free $r \le 5$ through $b = 11$ ($251.63\Tunit$), all uniform $H_0$ classes in Section~\ref{subsec:paired-rank} ($\le 204.68\Tunit$), all vanishing-numerator equations ($55.29\Tunit$), and all positive-dimensional families plus zero separants ($27.73\Tunit$) are unconditionally sealed.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:degree-map} maps the entire degree spectrum from $b = 1$ to $b \ge 31$ at a glance.
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete degree-by-degree closure landscape on KoalaBear $70.65$ to $71.00$~bits ($\Bfull \approx 269.65\Tunit$).}
+\label{tab:degree-map}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{2.35cm}YY@{}}
+\toprule
+\textbf{Degree $b$} & \textbf{Status} & \textbf{Unconditionally Closed ($70.65$ / $71.00$)} & \textbf{Surviving Open Slice (Isolated Points Only)} \\
+\midrule
+$b \le 4$ & \textbf{Sealed (Lean~4)} & All heights, all words ($< \Bfull$). & None. \\
+$5 \le b \le 9$ & \textbf{Closed (Tier~II)} & All $3{,}649$ heights, all $(r, c, u)$ ($\le 267.97\Tunit$ / $269.50\Tunit$; $b = 9$: $242.70\Tunit$). & None. \\
+$b = 10$ & \textbf{Mostly closed} & All $u \ge 2$ full height ($106.11\Tunit$); all $r \le 4$ \& $EW$-free $r \le 5$; all $b = 10$ for $h \le 2{,}001$ ($239.48\Tunit$; $44/55$ $EW$ full height). & Linear-$W$, $r = 5$, $EW$ present, $h > 2{,}001$ ($1{,}572$ at $71.00$); starts at $8{\times}1$ with $U \equiv 0$. \\
+$b = 11$ & \textbf{Broadly closed} & All $u = 3$ ($246.48\Tunit$), all $r \le 4$, all $EW$-free $r \le 5$ ($251.63\Tunit$), all $H_0 \ge 4$ ($66.58\Tunit$), all pos.-dim.\ families. & Isolated $u \le 2$, $r \ge 5$ (with $EW$ if $r = 5$), $H_0 \le 3$. \\
+$12 \le b \le 20$ & \textit{Partial} & All $r \le 4$ ($\le 268.59\Tunit$), uniform $H_0 \ge 4..6$ ($\le 139.13\Tunit$), all $N_{k+1} \equiv 0$ \& pos.-dim.\ families ($27.73\Tunit$). & Isolated $r \ge 5$, low $H_0$, high $\sum s_x$. \\
+$21 \le b \le 30$ & \textit{Partial} & All $r \le 3$ ($231.34\Tunit$), uniform $H_0 \ge 6..9$ ($\le 204.68\Tunit$), $b = 30$ $\sum s \le 5{,}635{,}694$ ($202.00\Tunit$), multi-layer $H_1..H_3$, all families ($27.73\Tunit$). & Isolated $r \ge 4$, low $H_0..H_3$, $\sum s_x > 5.64 \times 10^6$ (at $b = 30$), non-localized singular cones. \\
+$b \ge 31$ & \textbf{Sealed (Lean~4)} & All heights, all words ($< \Bfull$). & None. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Four Provable Sharpness Barriers and Obstructions}
+\label{subsec:sharpness}
+
+Knowing why a method stops is often as valuable as pushing it further. Four explicit algebraic constructions prove exact boundaries for four natural lines of attack, preventing wasted effort on dead ends.
+
+\begin{theorem}[Exact Sharpness and Obstruction Suite]
+\label{thm:sharpness}
+Within the KoalaBear cap window ($5 \le b \le 30$), the following four barriers are exact:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.14em]
+  \item \textbf{Separant clearing: $2\times$ gain for linear~$W$, sharp $P^{2i-7}$ for nonlinear~$W$.} On the four-coordinate chart modulo~$R$, every linear-$W$ equation (even with $EW$ present) clears Taylor digit~$i$ ($4 \le i \le k + 1$) with denominator $P^{i - 3}$ and numerator degree at most $1 + n(i - 3)$ (cutting $D$ in half to $1 + n(k - 2)$). In contrast, the irreducible family
+  \[
+    R \;=\; Y^n(W - Y) + C(W^u + W - Z) \qquad (u \in \{2, 3\}),
+  \]
+  which admits $f = 0$ with physical order $s = 21$ (for $u = 2$) or $20$ (for $u = 3$) at all $A$ sites when $C$ is an $s$-th power, \textbf{provably attains the minimal exponent $P^{2i - 7}$ and exact cleared degree $1 + n(2i - 7)$} through $i = k + 3$. No uniform primitive-part saving at the separant can hold for quadratic or cubic~$W$.
+  \item \textbf{Raw derivative-weight increment polytope.} Within the uniform one-step filtration rules of Section~\ref{subsec:cones}, the single irreducible equation $R = \big(\sum_{j=0}^{m - 1} Y^{n - j} Z^j\big) W - 1$ forces every corner of the polytope $T \le n, J \le m, e \le 1$. Thus the raw convex increment volume is \textbf{provably minimal}, and raw one-step bounds cannot pass $b = 20$ at $r = 4$ ($283.57\Tunit$ at $b = 21$) or $b = 11$ at $r = 5$ ($281.34\Tunit$ at $b = 12$) without extra support conditions.
+  \item \textbf{Order-$4$ saturation obstruction.} On the irreducible weight-$5$ equation $R = Y^n W - Z^2(1 + Z^3)$ ($9 \le n \le 29$) and its prolongation $R' = T R + 4 P U_4$, the polynomial
+  \[
+    J \;=\; n Y^{n-1} W^2 - (4 + 10 Z^3) E W + 4 Z(1 + Z^3) U_4
+  \]
+  satisfies $Y^n J = Z(1 + Z^3) R' + (n Y^{n-1} W - (4 + 10 Z^3) E) R \in (R, R')$, yet $J = -4 E W \neq 0$ along $Y = Z = 0$. Thus $J$ lies in the $P$-saturation of $(R, R')$ without lying in $(R, R')$ itself: naive Order-$4$ quotient counting without controlling $P$-saturation overstates rank.
+  \item \textbf{Balanced-margin convexity wall.} On $(b, H, c) = (30, 12, 6)$ in $\mathcal{B}(800, 221, 156)$, uniform site order~$21$ at $71.00$~bits ($22$ at $70.65$) forces $F(A l) < N T(l)$ for every $l \ge 1$ (peak $-2.36 \times 10^{11}$). By convexity of~$F$, no choice of variable site lengths on balanced $A$-hit margins can separate this box once $H_0 \le 8$ (whereas our received-value cuts bypass it for $H_0 \ge 9$).
+\end{enumerate}
+\end{theorem}
+
+\section{The Architecture of Exact Verification}
+\label{sec:verification}
+
+Formal verification is often treated as a polish applied after a proof is complete. In this project, building a Lean~4 formalization first served as a live structural stress test that caught subtle algebra bugs and shaped the architecture of the entire proof.
+
+\subsection{The Machine-Checked Lean~4 Perimeter (Tier~I)}
+\label{subsec:lean}
+
+Our verified Lean~4 stack comprises \textbf{$704$ distinct modules totaling $682{,}080$ lines of code}: $702$ modules ($677{,}602$~LOC) in the order-three benchmark repository plus $2$ dedicated scalar-closure modules ($4{,}478$ additional lines, sharing an upgraded hybrid scalar module). Every Tier~I theorem in Table~\ref{tab:ledger} compiles cleanly under \code{lake build}, passes independent kernel verification via \code{lake env leanchecker}, and depends solely on the three standard Lean axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), with zero \code{sorry} and zero custom axioms. Appendix~\ref{app:repro} gives the verbatim-verified eight-row module map.
+
+Five machine-checked pillars seal the entire perimeter outside $5 \le b \le 30$ (Figure~\ref{fig:lean-map}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.14em]
+  \item \emph{Unconditional scalar closure ($h \le 0$).} Characteristic-$p$ trajectory reconstruction plus a derivative-ladder nonregular bound (slashing the nonregular fee $224\times$, from $20.0\Tunit$ to $0.089\Tunit$) seals scalar lists at $5.22\Tunit$, sitting $4.28\Tunit$ below the $9.5\Tunit$ scalar allowance.
+  \item \emph{Outer height windows.} Dual interpolation with a zero-loss lift certifies $262\Tunit$ for $1 \le h \le 200$, and three window proofs certify $253\Tunit$ to $265\Tunit$ for $3{,}850 \le h \le 35{,}599$. Only Range~2 ($201 \le h \le 3{,}849$) remains.
+  \item \emph{Moving-factor cover across Range~2.} A 36-band verified certificate covers every non-static moving-factor branch across all $h \in [201, 3{,}849]$, peaking at $262\Tunit$.
+  \item \emph{High and low static jet degrees.} Static zero-pole extraction fused with split multiplicity-weighted singular stratification closes every $b \ge 31$, while three-cap support charts close all $b \le 4$ unconditionally (plus $b \le 20, r \le 4$ and $E$-free $b \le 11, r \le 5$ in the Lean~4 support model).
+  \item \emph{Ordinary-hit incidence split.} An elementary power-pullback weighted Bezout bound ($u v w |T| \le d_1 d_2 d_3$) caps candidates with at least $15{,}504$ nonsingular hits ($R_W \neq 0$) at $200\Tunit$, forcing every surviving candidate to vanish on both $R$ and $R_W$ at \emph{at least $163{,}305$ agreeing sites} ($91.3\%$ of $178{,}808$).
+\end{enumerate}
 
 \begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   font=\footnotesize,
-  root/.style={draw=ink,fill=softtint,rounded corners=3pt,thick,align=flush center,inner sep=5.5pt,text width=14.6cm},
-  sealed/.style={draw=tealaccent,fill=tealtint,rounded corners=3pt,align=flush center,inner sep=5pt,text width=4.45cm,minimum height=1.35cm},
-  splitbox/.style={draw=slateaccent,fill=softtint,rounded corners=3pt,align=flush center,inner sep=5pt,text width=14.6cm},
-  frontier/.style={draw=amberaccent,fill=ambertint,rounded corners=3pt,align=flush center,inner sep=5.5pt,text width=6.95cm,minimum height=1.65cm},
-  openbox/.style={draw=crimsonaccent,fill=crimsontint,rounded corners=3pt,thick,align=flush center,inner sep=5.5pt,text width=14.6cm},
-  arr/.style={-{Stealth[length=5pt]},thick,slateaccent}
+  root/.style={draw=ink,fill=lighttint,rounded corners=3pt,thick,align=flush center,inner sep=5.5pt,text width=14.6cm},
+  sealed/.style={draw=charcoal,fill=lighttint,rounded corners=3pt,align=flush center,inner sep=5pt,text width=4.45cm,minimum height=1.35cm},
+  splitbox/.style={draw=strokegray,fill=paletint,rounded corners=3pt,align=flush center,inner sep=5pt,text width=14.6cm},
+  frontier/.style={draw=charcoal,dashed,fill=medtint,rounded corners=3pt,align=flush center,inner sep=5.5pt,text width=6.95cm,minimum height=1.72cm},
+  openbox/.style={draw=ink,very thick,fill=white,rounded corners=3pt,align=flush center,inner sep=5.5pt,text width=14.6cm},
+  arr/.style={-{Stealth[length=5pt]},thick,charcoal}
 ]
   \node[root] (top) at (0,0)
-    {\textbf{\color{ink}KoalaBear $70.65$-Bit Target} ($N = 2^{18}$, $A = 178{,}808$, Budget $\Bfull \approx 2.70 \times 10^{17}$)\\
+    {\textbf{\color{ink}KoalaBear $70.65$-Bit Target} ($N = 2^{18}$, $A = 178{,}808$, Budget $\Bfull \approx 269.65\Tunit$)\\
     All candidates $f \in \F_{p^6}[X]$ of degree $\le 131{,}071 + h$ agreeing with an arbitrary word on $\ge A$ sites};
 
   \node[sealed] (s1) at (-5.1,-1.85)
-    {\textbf{\color{tealaccent}Scalar List ($h \le 0$)}\\
+    {\textbf{\color{ink}Scalar List ($h \le 0$)}\\
     Trajectory + graph closure\\
-    $\le 5.22 \times 10^{15}$ (Sealed)};
+    $\le 5.22\Tunit$ (Sealed)};
   \node[sealed] (s2) at (0,-1.85)
-    {\textbf{\color{tealaccent}Outer Height Windows}\\
+    {\textbf{\color{ink}Outer Height Windows}\\
     $h \le 200$ and $h \ge 3{,}850$\\
-    $\le 2.65 \times 10^{17}$ (Sealed)};
+    $\le 265\Tunit$ (Sealed)};
   \node[sealed] (s3) at (5.1,-1.85)
-    {\textbf{\color{tealaccent}Moving-Factor Cover}\\
+    {\textbf{\color{ink}Moving-Factor Cover}\\
     36 bands on $201 \le h \le 3{,}849$\\
-    $\le 2.62 \times 10^{17}$ (Sealed)};
+    $\le 262\Tunit$ (Sealed)};
 
   \node[splitbox] (mid) at (0,-3.65)
     {\textbf{\color{ink}Remaining Static Order-3 Equations $R(X, f, f^{[1]}, f^{[2]}, f^{[3]}) = 0$ on $201 \le h \le 3{,}849$}\\
     Machine-checked Lean~4 modules seal every edge outside $5 \le b \le 30$:};
 
   \node[sealed] (e1) at (-5.1,-5.45)
-    {\textbf{\color{tealaccent}High Degree ($b \ge 31$)}\\
+    {\textbf{\color{ink}High Degree ($b \ge 31$)}\\
     Zero-pole + split singular\\
     stratification (no \code{mod-R})};
   \node[sealed] (e2) at (0,-5.45)
-    {\textbf{\color{tealaccent}Low Degree ($b \le 4$)}\\
+    {\textbf{\color{ink}Low Degree ($b \le 4$)}\\
     Three-cap support charts\\
-    (also $b \le 20, r_j \le 4$)};
+    (also $b \le 20, r \le 4$)};
   \node[sealed] (e3) at (5.1,-5.45)
-    {\textbf{\color{tealaccent}Ordinary-Hit Split}\\
-    $\le 2.00 \times 10^{17}$ ordinary; forces\\
+    {\textbf{\color{ink}Ordinary-Hit Split}\\
+    $\le 200\Tunit$ ordinary; forces\\
     $\ge 163{,}305$ singular hits};
 
-  \node[frontier] (f1) at (-3.85,-7.55)
-    {\textbf{\color{amberaccent}Infinity Engine (Section~\ref{sec:barriers})}\\
-    Omitted-slot local shift ($5/2 \to 13/6$);\\
-    single partition $\le 2.61 \times 10^{17}$;\\
-    single-charge localization \& pole trading};
-  \node[frontier] (f2) at (3.85,-7.55)
-    {\textbf{\color{amberaccent}Paired Rank \& Moving Eval.\ (Section~\ref{sec:global})}\\
-    All $b \le 9$ uncond.\ ($b = 9$ at $2.43 \times 10^{17}$);\\
-    all $r \le 3$ ($b \le 30$), $r \le 4$ ($b \le 20$), $u = 3$ ($b \le 11$);\\
-    all pos.-dim.\ families ($b \le 30$, $2.77 \times 10^{16}$)};
+  \node[frontier] (f1) at (-3.85,-7.58)
+    {\textbf{\color{ink}Infinity \& Moving Eval.\ (Section~\ref{sec:infinity})}\\
+    All pos.-dim.\ families ($b \le 30$, $27.73\Tunit$);\\
+    all $N_{k+1} \equiv 0$ ($55.29\Tunit$);\\
+    omitted-slot partition $\le 261.20\Tunit$};
+  \node[frontier] (f2) at (3.85,-7.58)
+    {\textbf{\color{ink}Isolated Rank \& Cones (Sections~\ref{sec:isolated} and~\ref{sec:closed-sharp})}\\
+    All $b \le 9$ ($242.7\Tunit$); $b = 10, u \ge 2$ ($106.1\Tunit$);\\
+    $b = 10$ ($h \le 2{,}001$); $r \le 3$ ($\le 30$), $r \le 4$ ($\le 20$);\\
+    $EW$-free $r \le 5$ ($b \le 11$); uniform $H_0$ ladder};
 
-  \node[openbox] (bot) at (0,-9.85)
-    {\textbf{\color{crimsonaccent}Exact Open Frontier (Section~\ref{sec:frontier}): Isolated Points Only ($10 \le b \le 30$)}\\
-    All $b \le 9$, $r \le 3$ ($b \le 30$), $r \le 4$ ($b \le 20$), $u = 3$ ($b \le 11$), and all pos.-dim.\ families ($b \le 30$) closed\\
-    Open: isolated nonzero-separant points ($2.42 \times 10^{17}$ room; $201 \le h \le 3{,}849$, $\ge 163{,}305$ singular hits)\\
-    ($r \ge 5$ for $b \le 20$, $r \ge 4$ for $b \ge 21$, $u \le 2$ for $b \le 11$, low top-layer $H_j$, $\sum s_x > 5.49 \times 10^6$)};
+  \node[openbox] (bot) at (0,-9.95)
+    {\textbf{\color{ink}Exact Open Frontier (Section~\ref{sec:frontier}): Isolated Nonzero-Separant Points Only}\\
+    Remaining isolated allowance: $241.94\Tunit$ ($201 \le h \le 3{,}849$, $\ge 163{,}305$ singular hits)\\
+    First open case: $b = 10$, linear-$W$, weight-$5$, $8{\times}1$ squarefree $EW$ with $U \equiv 0$ ($h > 2{,}001$ at $70.65$)\\
+    Broader frontier: isolated $11 \le b \le 30$ ($r \ge 5$ for $b \le 20$, $r \ge 4$ for $b \ge 21$, low $H_0$, high $\sum s_x$)};
 
   \draw[arr] (top.south) to (s1.north);
   \draw[arr] (top.south) to (s2.north);
@@ -386,241 +658,39 @@ Our verified Lean~4 stack comprises $704$ distinct modules totaling $682{,}080$ 
   \draw[arr] (f1.south) to (bot.north);
   \draw[arr] (f2.south) to (bot.north);
 \end{tikzpicture}
-\caption{End-to-end proof map for KoalaBear $70.65$~bits. Green nodes are completely sealed by machine-checked Lean~4 proofs ($704$ distinct modules); amber nodes are proved and exact-integer verified across $v2$ through $v12$ (closing all $b \le 9$, all $r \le 3$ through $b = 30$, all $r \le 4$ through $b = 20$, all $u = 3$ through $b = 11$, and all positive-dimensional families through $b = 30$); the red node isolates the open frontier of isolated nonzero-separant points in $10 \le b \le 30$.}
+\caption{End-to-end proof map for KoalaBear $70.65$~bits. Light-gray nodes are sealed by $704$ Lean~4 modules; dashed medium-gray nodes are proved and exact-integer verified (\code{EXACT\_DIFF\_ZERO}); the heavy bottom node isolates the remaining isolated-point frontier.}
 \label{fig:lean-map}
 \end{figure}
 
-\paragraph{Sealing the perimeter.}
-A full proximity-gap reduction decomposes candidate polynomials by height overhead~$h$ and by whether the interpolating polynomial carries a moving factor or collapses onto a static order-three equation $R = 0$. Five verified pillars close everything outside our target wedge:
-\begin{enumerate}[leftmargin=1.5em,itemsep=0.22em]
-  \item \emph{Unconditional scalar closure ($h \le 0$).} Combining characteristic-$p$ trajectory ideal reconstruction with a derivative-ladder nonregular bound (which cuts the nonregular fee by $224\times$, from $2.00 \times 10^{16}$ to $8.93 \times 10^{13}$) yields an unconditional scalar list cap of $5.22 \times 10^{15}$, sitting $4.28 \times 10^{15}$ below the $9.5 \times 10^{15}$ scalar allowance.
-  \item \emph{Outer height windows.} For $1 \le h \le 200$, a dual interpolation bank with a zero-loss lift certifies $2.62 \times 10^{17}$. For high overheads $3{,}850 \le h \le 35{,}599$, three dedicated window proofs certify bounds between $2.53 \times 10^{17}$ and $2.65 \times 10^{17}$. Only Range~2 ($201 \le h \le 3{,}849$) remains.
-  \item \emph{Moving-factor closure across Range~2.} A 36-band verified certificate covers all non-static moving-factor branches across every $h \in [201, 3{,}849]$, peaking at $2.62 \times 10^{17}$.
-  \item \emph{High and low jet degrees.} On static equations $R = 0$, fusing static zero-pole extraction with split multiplicity-weighted singular stratification closes every effective jet degree $b \ge 31$. At the bottom end, three-cap support charts seal all $b \le 4$ unconditionally, plus $b \le 20$ when $r_j \le 4$ and $b \le 11$ when $r_j \le 5$ with $E$-free $W$-coefficient (peaking at $2.65 \times 10^{17}$).
-  \item \emph{Ordinary-hit incidence.} An elementary power-pullback weighted Bezout theorem ($uvw |T| \le d_1 d_2 d_3$) counts isolated solutions via their nonsingular agreement sites where $R_W \neq 0$. Across all $(b \le 30, r_j \le 12)$ and $h \le 3{,}849$, candidates with at least $15{,}504$ nonsingular hits number at most $2.00 \times 10^{17}$. Every surviving candidate must therefore vanish simultaneously on $R$ and its separant $R_W$ at \emph{at least $163{,}305$ agreeing sites} ($91.3\%$ of $178{,}808$).
-\end{enumerate}
+\paragraph{A cautionary tale from formalization.}
+Early in the Lean~4 build, we attempted to close intermediate degrees $b \in [5, 30]$ by interpolating a secondary polynomial $Q$ modulo $\langle R \rangle$ and assuming high contact along $V(R)$ would lift to high spatial vanishing order. Formalization exposed a fatal flaw: writing $Q = R H_{\mathrm{pole}} + Q_{\mathrm{ord}}$, differentiating in~$W$ yields $\partial_W Q(\gamma) = R_W(\gamma) H_{\mathrm{pole}}(\gamma) + \partial_W Q_{\mathrm{ord}}(\gamma)$, which leaves spatial vanishing order \emph{strictly one} whenever $R_W H_{\mathrm{pole}} \neq 0$. Attempting to rescue it with tangent derivations inflates five-dimensional volume bounds by roughly $62{,}000\times$. We purged the shortcut completely and built high-degree closure on zero-pole extraction and split singular stratification instead.
 
-\paragraph{A cautionary tale: catching and purging a false quotient shortcut.}
-Early in the Lean~4 effort, we attempted to close intermediate degrees $b \in [5, 30]$ by interpolating a secondary polynomial $Q$ modulo the ideal $\langle R \rangle$ and assuming that high contact along $V(R)$ would lift to high spatial vanishing order in the ambient jet ring. Formalization exposed a fatal algebra flaw.
+\subsection{Byte-Exact Integer Replay and Transparent Boundaries (Tier~II)}
+\label{subsec:replay-ethics}
 
-Suppose $Q = R H_{\mathrm{pole}} + Q_{\mathrm{ord}}$, where $Q_{\mathrm{ord}}$ vanishes to high order along $V(R)$ at a candidate jet $\gamma$ while $R(\gamma) = 0$. Differentiating with respect to $W$ gives
-\[
-  \partial_W Q(\gamma) \;=\; R_W(\gamma)\, H_{\mathrm{pole}}(\gamma) + \partial_W Q_{\mathrm{ord}}(\gamma).
-\]
-Whenever $\partial_W Q_{\mathrm{ord}}(\gamma) = 0$ and $R_W(\gamma) H_{\mathrm{pole}}(\gamma) \neq 0$, the polynomial $Q$ has spatial vanishing order \emph{strictly one} along $\gamma$, invalidating every contact cut of order two or higher. Trying to repair the shortcut via tangent derivations $T_* = R_W \partial_* - R_* \partial_W$ inflates true weight by $+(b - 2)k$ per differentiation; at $b = 13$, each step inflates by $39.6\times$ and degrades the five-dimensional volume bound by roughly $62{,}000\times$. We purged the quotient-order shortcut from the repository completely and rebuilt high-degree closure on zero-pole extraction and split singular stratification, which never assume quotient contact propagation.
+Every Tier~II bound, finite-field row reduction, Sylvester resultant certificate, order limit, and counterexample is verified by standard-library Python~3.12 scripts with \emph{zero floating-point arithmetic and zero true division}, packaged in \code{koala\_v13.zip} (checksums in Appendix~\ref{app:repro}) at \url{https://github.com/jonashertner/view-from-infinity-rs}. Running \code{sh run.sh} checks every manifest and embedded hash, recursively replays pinned predecessor archives (\code{koala\_v12.zip} and \code{koala\_foundations.zip} back through Controls~$1$ through~$6$), executes all $17$ current verification scripts across $18{,}245$ grid rows ($1{,}202$ cap tuples, $3{,}649$ heights, $36$ centibit thresholds), and verifies \code{verification.txt} and all three CSV tables byte for byte to \code{EXACT\_DIFF\_ZERO}.
 
-\section{How Barriers Fell at Infinity}
-\label{sec:barriers}
+We draw an unmistakable boundary between what that replay certifies and what it does not: the executable verifies all finite-field linear algebra, integer inequalities, certificates, and symbolic controls, whereas the general algebraic arguments of Sections~\ref{sec:infinity} through~\ref{sec:closed-sharp} remain handwritten mathematics. A companion blueprint (\code{lean.md}) specifies $15$ target Lean~4 modules; those files are uncompiled design plans, kept strictly apart from our $704$ kernel-checked Tier~I modules.
 
-With Lean~4 locking down everything outside $5 \le b \le 30$, our research turned into a contest between sharper algebraic tools at $X = \infty$ and adversarial irreducible equations engineered to break them. Between archives $v4$, $v5$, and $v6$, three major barriers rose and fell.
-
-\subsection{Breaking the $(1,2)$ Pole-Divisor Barrier: $2.80 \times 10^{17}$ to $1.94 \times 10^{17}$}
-\label{subsec:barrier-break}
-
-On a free leading line with permanent gaps $(s, t)$, the recursive pivot is $P(c)\, i(i - s)(i - t)$, where $\deg P \le a - 1$ for incoming capacity $a \le b$. Every solved coefficient $a_i$ is a rational function of $c$ and polynomial in the two free parameters $(u, v) = (a_s, a_t)$, with poles only at roots of $P(c)$ and at $c = \infty$. Assigning rational pole allowances $(D', B, C)$ to deficit slack, $u$-degree, and $v$-degree yields a normalized cubic mass $\Delta = (\deg D' + \deg B/s + \deg C/t)/(st)$.
-
-In $v4$, this method closed all six small gap pairs through $b = 10$ ($2.66 \times 10^{17}$) and all pairs with $st \ge 7$ through $b = 30$ ($2.63 \times 10^{17}$). At $b = 30$, however, the hardest pair $(s, t) = (1, 2)$ gave a pole coefficient of $5/2$ per root of $P$, pushing the estimate past $\Bfull$. Was that merely sloppy bookkeeping, or a true limit of the filtration?
-
-We settled the question in $v4$ by constructing an explicit irreducible $(30, 6, 4, 2)$ equation with $D = \prod_{i=1}^A (X - i)$, $U = f - X^k$, and $P(c) = c^{29} - 1$:
-\[
-  R \;=\; \big(U^{29} - X^{29k - 6A - 1}(X + g) D^6\big)\mathcal{L} - U^{28}\mathcal{H}^2 + X^{28k - 1 - 6A} D^6 U \mathcal{H} + D^6 (U/D)^{[3]} + D^6(U_3^2 + U_2^3),
-\]
-where $\mathcal{L}$ kills gaps $0, 1, 2$, $\mathcal{H}$ kills gaps $0, 1$, and $g = 3A(A+1)$ zeroes out the subleading term of $(X+g)D^6$. The zero shift $U = 0$ is a genuine solution with physical contact order~$6$ at all $A$ hits and nonzero top $W$-coefficient $D^6$. Three exact Laurent recursions at each of the $29$ distinct roots of $c^{29} - 1$ (carried to index $q = 1{,}024$ modulo $p$) proved that \emph{every} independent pole-divisor filtration $(D', B, C)$ on $\PP^1_c$ must satisfy
-\[
-  \Delta \;\ge\; \frac{75{,}947{,}607}{2{,}097{,}152} \;\approx\; 36.21,
-\]
-forcing a bound of at least $2.80 \times 10^{17}$ at $70.65$~bits ($1.06 \times 10^{16}$ over $\Bfull$).
-
-In $v5$, we broke this barrier completely. The missing ingredient was sitting one step past the end of the polynomial. Because $f$ has degree at most $d$, continuing the infinity recurrence one step further to index $d + 1$ (valid since $d + 1 < p$) yields an exact polynomial condition $a_{d+1}(c, u, v) = 0$ that every actual solution must obey. This \emph{omitted-slot equation} creates a sharp dichotomy on the open chart $P(c) \neq 0$:
-\begin{itemize}[leftmargin=1.5em,itemsep=0.22em]
-  \item \textbf{Case~1: $a_{d+1}$ does not vanish identically.} Then $a_{d+1} = 0$ gives a free proper cut of cost $d + 2$ before touching the word. That single cut replaces one factor of $U$ by $k + 2$, multiplying the old $5/2$ bound by $(k + 2)/U \le 13/15$ and pulling the coefficient safely below $13/6$.
-  \item \textbf{Case~2: $a_{d+1} \equiv 0$ identically on the open chart.} Fix any pole $z = 0$ of $P(c)$ of multiplicity~$m$, and expand the offset-one linear terms $A_j + u B_j$ around slots~$0$ and~$1$. Rescaling $a_i = z^{m - iq} b_i$ forces the linear coefficient in $v_*$ of the omitted slot to satisfy the product congruence
-  \begin{equation}
-    \label{eq:prod-cong}
-    \prod_{j = 2}^{d} z^{-\alpha}\big(A_j + u B_j\big) \;\equiv\; 0 \pmod{z^r}, \qquad r = m - 3\alpha > 0.
-  \end{equation}
-  Because $A_j$ and $B_j$ are divisible by $j(j - 1)$ with reduced affine-linear quotient in $j$, at most one index~$n$ can vanish modulo $z$. That unique index absorbs the entire order $r$, forcing a local translation $u' = u + g(z)$ (with pole order at most $m/3$) that drops the local pole sum $D + B$ from $2m$ down to $5m/3$.
-\end{itemize}
-Crucially, different poles may require different local shifts $g(z)$ with no global rational function matching them all. That causes no trouble. Filtering each cost space by the largest monomial in $(u, v)$ (ordered by weight, then lexicographically) makes the leading coefficient \emph{invariant under every translation of $u$}. All local shifts therefore combine inside one global filtration without patching.
-
-\begin{theorem}[Omitted-Slot Local-Translation Bound; $v5$]
-\label{thm:regular}
-On the first free leading line of incoming capacity $a \le 30$ for an arbitrary nonlinear winning form with two compatible permanent gaps $(s, t)$ and $P(c) \neq 0$, the regular candidate set has size at most $\lfloor C_{s,t}(a)\, U^3 \rfloor$, where
-\[
-  C_{1,2}(a) \;=\; \tfrac{1}{2}\big(1 + \tfrac{13}{6}(a - 1)\big), \qquad
-  C_{s,t}(a) \;=\; \frac{1 + (\lambda + 1/s + 1/t)(a - 1)}{st} \quad \big((s,t) \neq (1,2)\big),
-\]
-with $\lambda = 1$ for $s = 1$ and $\lambda = 2$ for $s \ge 2$. In particular, the worst regular $(1,2)$ bound at $b = 30$ is $2.47 \times 10^{17}$ at $70.65$~bits ($2.48 \times 10^{17}$ at $71.00$~bits), and the full list of the $v4$ barrier equation drops from $2.80 \times 10^{17}$ down to $1.94 \times 10^{17}$ ($1.95 \times 10^{17}$ at $71.00$~bits).
-\end{theorem}
-
-\subsection{One Disjoint Partition and Unified Centered Descent}
-\label{subsec:partition}
-
-Theorem~\ref{thm:regular} eliminates every excluded regular gap pair at the first free line. In $v5$, we fold forced root splits, all regular pairs (including zero, one, or two permanent gaps), and a uniform reserve of $U^3 / 24$ per singular scalar root of $P(c)$ into \emph{one disjoint partition} conserving capacity~$a$ across forced branches. Because $\frac{1}{2} + \frac{13}{12}(a - 1) + \frac{1}{24}(a - 1)$ leaves a margin of $5/8$ inside $9a/8$ that absorbs all lower-order $O(U^2)$ terms, we obtain one clean global formula:
-
-\begin{theorem}[Single Disjoint Partition; $v5$]
-\label{thm:combined}
-Every candidate passing the explicit residual singular-subtree tests belongs to a single disjoint partition of size at most
-\[
-  \left\lfloor \frac{9b}{8}\, U^3 \right\rfloor.
-\]
-At $b = 30$ and $k = 134{,}920$, this equals $2.61 \times 10^{17}$ at $70.65$~bits (leaving $8.45 \times 10^{15}$ slack below $\Bfull$) and $2.63 \times 10^{17}$ at $71.00$~bits, with zero excluded regular gap pairs and no isolation hypothesis.
-\end{theorem}
-
-A complementary line of attack in our unified $v4$ closer (whose quintic recurrence was independently reproduced in $v6$) fuses the pole-divisor filtration directly with centered scalar descent across arbitrary chains of singular scalars. Six exact sharpenings, including coupled jump-spread accounting $J_{\mathrm{eff}} = \max(1, a - m - \tau)$ and unchosen-child root deduction, push the global pair cutoff down from $B = 35$ ($61$ open pairs) to $B = 19$ ($27$ open pairs, costing $2.65 \times 10^{17}$ at $70.65$~bits and $2.67 \times 10^{17}$ at $71.00$~bits). At quintic degree $b = 5$, the cutoff collapses all the way to $B = 2$ (zero open gap pairs) at $2.23 \times 10^{17}$, leaving only whole singular leading lines. At $b = 30$, however, a realizable depth-$5$ binary splitting tree ($30 \to (16, 15) \to \dots \to 29$ leaves of capacity~$2$) proves that one centered descent tree cannot reach $B = 7$ (costing $6.23 \times 10^{17}$).
-
-For multiple roots of shifted cubics on singular branches, we also imported Cano and Fortuny Ayuso's higher-order Newton polygon descent at infinity~\cite{CanoFortuny25}. By Cano's Lemma~5, any solution whose Newton polygon height stays at least~$2$ forever satisfies the coprime derivative $R_W = 0$, immediately dropping into the Lean-verified singular surface count ($\le 1.07 \times 10^{17}$). When height drops $m \to 1$ onto an $m$-sheeted cover $w^m = -Q(v_0)$ with $d_Q$ distinct roots, Riemann-Roch pole accounting plus tail cutting closes all pure-power faces ($d_Q = 1$, all $b \le 30$), all double roots with $d_Q \le 20$, and all triple roots with $d_Q \le 13$.
-
-\subsection{Single-Charge Localization and Regular-Singular Pole Trading}
-\label{subsec:localization}
-
-Why did Theorem~\ref{thm:combined} still leave residual singular subtrees? When a branch descends through nonmonic scalar equations, a single moving base factor can wreak havoc on a naive product of cut costs. Two explicit irreducible $(30, 6, 4, 2)$ equations proved how badly that multiplicative estimate breaks:
-\begin{itemize}[leftmargin=1.5em,itemsep=0.22em]
-  \item In $v5$, the equation $R = X^{28k - 6A} D^6 \mathcal{L}^2 - Y^{24} Y_1^6 + D^6 (Y/D)^{[3]}$ produces nonmonic linear steps with leading coefficient $\pm 2 k^3 y_0^{15}$, driving the raw loss product past $40 U^3$ at every weight $\lambda \in (0, 1]$, even though a two-chart factor argument bounds the entire list by $2.93 \times 10^{16}$.
-  \item In $v6$, the simpler equation $V_0^{28} (LV)(LV + T^3) + T^{4k} KV = 0$ (denoted $(B1)$) has \emph{simple} generic roots at every proper step yet drives the raw loss product past $70 U^3$ ($\ge 4.99 \times 10^{17}$) solely because $c^{28}$ is taxed at every digit from $4$ to $k$.
-\end{itemize}
-
-The cure, proved in $v6$, is \emph{single-charge localization}. Instead of taxing a nonunit base factor $S(z)$ of cost~$q$ repeatedly at every digit, we split the prefix variety $Z$ once into the open graph $Z^+ = \{(z, w) : w S(z) = 1\}$ (giving $w$ a single cost $\sigma$) and the closed zero locus $Z^0 = Z \cap V(S)$. By Theorem~\ref{thm:prefix}, this costs a single factor $(1 + q/\sigma)$ on $Z^+$ plus a lower-dimensional charge on $Z^0$. Thereafter, every monic reduction after cancelling $S$ carries zero extra loss, including repeated quadratic and cubic splits. On $(B1)$, cancelling $V_0^{28}$ leaves at most one accepted polynomial; on the companion family $(B2)$ where an earlier perturbation breaks approximate factorization at order~$7$, reading the polynomial from the \emph{opposite end} (from low powers of $X$ upward) yields a cubic with root sum~$3$ and at most $1 + \lfloor 29 U^2 / 2 \rfloor = 5.67 \times 10^{11}$ candidates.
-
-Finally, $v6$ unlocked a dramatic trade at high-multiplicity roots of $P(c)$. Suppose a finite root~$r$ of $P(c)$ has multiplicity $m$, and the translated leading form $F_0$ vanishes to order $K \in [2, m + 1]$ at $r J_0$. Higher vanishing order $K$ cuts the regular pole order around $r$, reducing the regular charge $d_r$ and releasing the entire saving into the singular subtree reserve $L_r = 9m/8 - d_r$ while preserving the global $\lfloor (9b/8) U^3 \rfloor$ cap:
-\begin{equation}
-  \label{eq:trade}
-  L_r \;\ge\; \frac{m}{24} + \max\!\left(0,\; \frac{3(K - 2)}{4} - \frac{m}{6}\right).
-\end{equation}
-For the extreme monomial $P(c) = c^{29}$ ($m = 29, K = 30$), the singular reserve leaps from $v5$'s uniform $1/24$ to $139/8$ in the worst deficit case ($417\times$ larger) and to $251/8$ when the residual pole parameter is one, a \textbf{$753\times$ gain} with zero cost to the global budget.
-
-\section{Global Rank, Moving Evaluations, and Closure Through Degree Nine}
-\label{sec:global}
-
-Infinity expansions see a polynomial one leading digit at a time; when an adversary hides behind a delayed tail or high-multiplicity branch point, local upper-prefix methods can look hopelessly large even though the identity has few global solutions. Across $v6$ through $v12$, we paired infinity slicing with five global weapons: nested, mixed-degree, and paired matched-grade rank of the \emph{actual evaluated list}; moving-evaluation degree bounds eliminating every positive-dimensional family and vanishing-numerator equation; Jacobian variational flows; translated power-pullback covers with multi-layer received-value cuts; and logarithmic-derivative / projective-Wronskian elimination. Together, they unconditionally seal every equation through degree nine, every actual weight-$3$ equation through degree thirty, every weight-$\le 4$ equation through degree twenty, every cubic-$W$ equation through degree eleven, and every positive-dimensional family through degree thirty.
-
-\subsection{Nested, Mixed, and Paired Polar Rank: Closing Degrees Five Through Nine}
-\label{subsec:rank}
-
-In $v7$, single-degree rank ($D = 4{,}096$) closed generic quintics ($(Q7), (D7)$, $1.83 \times 10^{17}$), lifted unconditional all-shape $b = 5$ to $h \le 2{,}997$ ($3{,}026$ linear-$W$), and gave $44$ small-separant tests through $b = 30$ ($2.63 \times 10^{17}$), yet stalled whenever the horizontal specialization $H_x(Z, E, W) = R(x, w_x, Z, E, W)$ vanished identically across all $N$ sites.
-
-In $v8$, filtering the evaluation map by \textbf{four nested jet degrees} broke that wall completely. Give each monomial $Y^i Z^q E^r W^j$ the profile $(i + q + r + j,\; q + r + j,\; r + j,\; j)$, so $R$ has exact profile $(b, H, g, u)$ ($u = r_d$). Fix a source box $\mathcal{B} = (D, B, C, J)$ and cofactor box $\mathcal{C} = \mathcal{B} - (b, H, g, u)$ ($n = |\mathcal{B}| - |\mathcal{C}|$). If the surviving list satisfies no nonzero equation in $\mathcal{B}$ not divisible by $R$, primitivity forces every kernel vector to be a multiple of $R$, giving global rank at least $n M - k d$. Locally at site $x$, substitute the triangular shift
-\begin{equation}
-  \label{eq:shift}
-  Y \;=\; w_x + t Z - t^2 E + t^3 W + t^4 \eta, \qquad X \;=\; x + t,
-\end{equation}
-leaving $(Z, E, W, \eta)$ independent, and let $s_x$ be the $t$-order of $R$ after~\eqref{eq:shift}. Replacing $Y^i$ by truncated shifts gives a triangular basis with distinct initial monomials, so even when $H_x \equiv 0$ ($s_x \ge 1$), local rank through length $l$ is at most $J_{\mathcal{B}}(l) - J_{\mathcal{C}}(l - s_x)$, with no initial-ideal assumption.
-
-Using surface prices $S_b = \lfloor b(b - 1)(L_{b-1} + b - 2)^2 \rfloor$ (zero separant) and $T_{b, D} = \lfloor b D L_b^2 \rfloor$ (coprime degree-$D$ cut, $L_j = N(1 + 2(j - 1)k)/A$), four upgrades climb unconditionally through degree nine and cubic-$W$ through degree eleven:
-\begin{enumerate}[leftmargin=1.5em,itemsep=0.10em]
-  \item \emph{All quintics ($b = 5$, $v8$) and sextics ($b = 6$, $v8, v9$) via the mixed-degree box.} For $b = 5$, box $(800, 213, 112, 74)$ ($L = 607$, shortening by $\Delta = 80$ at $s_x \ge 5$) forces $T_{5, 800}$ and seals all quintics at $2.39 \times 10^{17}$ ($2.41 \times 10^{17}$ at $71.00$). At $b = 6$, cubic-$W$ falls to $\partial_W^3$ and quadratic-$W$ falls to $27$ local identities plus invariants $D = 4 a_2 a_0 - a_1^2$ and $G = 8 a_4(a_2 - T) - 3 a_3^2$ (both $1.89 \times 10^{16}$). For linear-$W$ ($g = 2$), affine polars isolate $C(X)(E^2 - ZW)$ ($H \le 3$), which falls at $1.89 \times 10^{16}$ to our \textbf{mixed-degree box} $\mathcal{B}(D, H, C)$ defined by $i + q + e + j \le D$, $q + e + j \le H$, and $e + 2j \le C$ (charging $E^2$ and $ZW$ equally via shifted-rank formula $(M)$). For $u = g = 1$, peeling high-deficit hits at $\lfloor 23 U^3 \rfloor$ and shortening lengths forces $T_{6, 800}$, sealing all sextics at $1.97 \times 10^{17}$ ($1.98 \times 10^{17}$ at $71.00$).
-  \item \emph{All degree-$7$ ($b = 7$, $v10$) and degree-$8$ ($b = 8$, $v10, v11$) equations.} At $b = 7$, row elimination plus $G_3 = 5 a_5(a_3 - T) - 2 a_4^2$ and center $u_* = -a_4/(5 a_5)$ seal $u \ge 2$ ($3.17 \times 10^{16}$); two-polar lengthening ($D \le 4{,}800$) seals actual weight $\ge 4$ ($1.89 \times 10^{17}$); variable-pivot clearing and reduced-weight cover ($w_j = 1 + 16 j$) seal the weight-$\le 3$ residual at $2.68 \times 10^{17}$ ($2.695 \times 10^{17}$ at $71.00$). At $b = 8$, cubic-$W$ ($4.94 \times 10^{16}$), quadratic-$W$ ($G = \partial_Y^{[3]} F + \partial_Y^{[2]} B + \partial_Y^{[1]} C$, $7.42 \times 10^{16}$), and linear-$W$ (polar induction, depth-$8$ simultaneous-polar trees, $EW$ resultant, corrected fourth polar for $Y^6 E^2$, and three-coordinate chart) seal all octics at $2.60 \times 10^{17}$ ($2.61 \times 10^{17}$ at $71.00$).
-  \item \emph{All degree-$9$ equations ($b = 9$, $v12$) via paired matched-grade rank.} Pairing cofactor grades directly against input grades cancels overlapping triangular errors: box $(900, 335, 230, 380)$ costs $5.44 \times 10^{16}$, and box $(4050, 1724, 1149, 1724)$ ($2.43 \times 10^{17}$ at $70.65$, $2.44 \times 10^{17}$ at $71.00$) lifts the $(c, r) = (3, 5)$ order-sum cutoff to $1{,}679{,}482$. For $u = 2$, grouping $Q = C \prod F_i^{r_i}$ by multiplicity and verifying simultaneous Sylvester-resultant certificates across all $33$ patterns ($\deg_Y Q \in \{5, 6, 7\}$) forces $\sum s \le 1{,}620{,}042 < 1{,}630{,}000$, sealing all quadratic-$W$ nonics at $8.69 \times 10^{16}$ ($8.73 \times 10^{16}$ at $71.00$). For $u = 1$, $g = 1$ closes at $2.22 \times 10^{17}$, and polar reduction cuts $g \ge 2$ to $H_0 \le 2, H \le 5, c \le 3, r \le 5$ ($EW$-free cases fall to Theorem~\ref{thm:moving-eval} at $2.16 \times 10^{17}$). With $EW$ present, the corrected sextic rules out $\deg_Y F = 7$, adaptive polars and grouped resultants clear degrees $0..4, 6$, rational-root adaptive lengths clear the pure fourth power and mixed degree-$5$ patterns ($5.44 \times 10^{16}$), and on the remaining squarefree quintic ($H = 5$), the corrected trace $q_3 + D = 10 a(w - u)^2$ forces $F(X, u) = 0$ and caps $\sum s \le 1{,}679{,}481 < 1{,}679{,}482$, sealing all degree-$9$ equations at $2.43 \times 10^{17}$ ($2.44 \times 10^{17}$ at $71.00$, $+2.69 \times 10^{16}$ slack).
-  \item \emph{Cubic-$W$ through degree~$11$ ($v10, v11$).} Paired polar certificates seal $b = 9$ ($7.27 \times 10^{16}$), $b = 10$ ($1.02 \times 10^{17}$), and $b = 11$ ($2.46 \times 10^{17}$, $+2.32 \times 10^{16}$ slack).
-\end{enumerate}
-
-\begin{theorem}[Unconditional Closure Through Degree Nine, Weight~$\le 4$ Through $20$, Weight~$3$ Through $30$, and Cubic-$W$ Through $11$; $v8$ through $v12$]
-\label{thm:uncond-b9}
-Let $R$ be primitive and irreducible in the KoalaBear cap window. Across every height $201 \le h \le 3{,}849$, every word on $N = 2^{18}$ sites, and every threshold $178{,}469 \le A \le 178{,}808$ ($70.65$ to $71.00$~bits), with no hypothesis at infinity, on horizontal specializations, or on isolation, the complete accepted list satisfies (listing $70.65$~bits, with $71.00$~bits in parentheses):
-\begin{itemize}[leftmargin=1.5em,itemsep=0.06em]
-  \item \textbf{All degrees $5$ through $9$:} $\le 2.39 \times 10^{17}$ ($2.41$) at $b = 5$; $\le 1.97 \times 10^{17}$ ($1.98$) at $b = 6$; $\le 2.68 \times 10^{17}$ ($2.695$) at $b = 7$; $\le 2.60 \times 10^{17}$ ($2.61$) at $b = 8$; $\le 2.43 \times 10^{17}$ ($2.44 \times 10^{17}$) at $b = 9$ ($+2.69 \times 10^{16}$ slack).
-  \item \textbf{Derivative-weight ceilings:} $\le 2.31 \times 10^{17}$ ($2.32 \times 10^{17}$) for all actual $r = 3$ ($5 \le b \le 30$); $\le 2.69 \times 10^{17}$ ($2.69 \times 10^{17}$, $+1.06 \times 10^{15}$ slack) for all $r \le 4$ ($5 \le b \le 20$); $\le 2.50 \times 10^{17}$ ($2.50 \times 10^{17}$) for all $EW$-free $r \le 5$ ($b \le 10$).
-  \item \textbf{All cubic-$W$ through $b = 11$:} $\le 7.27 \times 10^{16}$ ($7.29 \times 10^{16}$), $1.02 \times 10^{17}$ ($1.024 \times 10^{17}$), and $2.46 \times 10^{17}$ ($2.47 \times 10^{17}$) for $(b, u) = (9, 3), (10, 3), (11, 3)$.
-\end{itemize}
-\end{theorem}
-
-\subsection{Moving Evaluations, Variational Flows, and Multi-Layer Cuts}
-\label{subsec:weighted}
-
-The single cleanest general tool in our archive arrives in $v12$ and applies uniformly to \emph{every} $W$-degree $u \in \{1, 2, 3\}$ through degree thirty. Let $B = \overline{L}(X)$, let $n = b - 1$, let $S'_b$ be the zero-separant surface bound, and let $F = N_{k+1}$ be the cleared numerator of the first unused Taylor coefficient at $k + 1$ along the cleared derivation $\delta = P T - (T R)\partial_W$ ($P = R_W$, $D = 1 + 2 n k$ on the full chart, or $D = n(k + 1)$ on the linear-$W$ three-coordinate chart when $P$ is independent of $E$).
-
-\begin{theorem}[Moving-Evaluation Degree Bound and Positive-Dimensional Family Closure; $v12$]
-\label{thm:moving-eval}
-Let $C$ be an irreducible closed variety of positive dimension $l > 0$ in polynomial coefficient space over $\overline{L}$ whose generic jet map at indeterminate $X$ is birational onto its image closure $J$ with rational inverse of common degree $D \ge 1$. Cutting by the moving evaluation $f(X) = v$ for a new transcendental $v$ over $B$ (with no specialization at any received site) yields
-\begin{equation}
-  \label{eq:moving-deg}
-  \deg C \;\le\; D^{l - 1} \deg J,
-\end{equation}
-saving a full factor of $D$ and charging $C$ at most $3^l \deg C$ accepted candidates. Across every $5 \le b \le 30$, every $W$-degree $u \in \{1, 2, 3\}$, and every threshold $70.65$ to $71.00$~bits:
-\begin{enumerate}[leftmargin=1.5em,itemsep=0.06em]
-  \item \textbf{Vanishing unused numerator ($F \equiv 0$ on $R$).} The \emph{entire} accepted list satisfies $|L| \le S'_b + 27 b D^2 \le 5.53 \times 10^{16}$ ($> 2.14 \times 10^{17}$ slack).
-  \item \textbf{Proper numerator ($F \not\equiv 0$ on $R$).} All zero-separant candidates together with \emph{every} member of every positive-dimensional polynomial family (true surfaces and true curves) satisfy $\le S'_b + b D(12 D + 3 n) \le 2.77 \times 10^{16}$, leaving $2.42 \times 10^{17}$ pure allowance strictly for isolated nonzero-separant points.
-  \item \textbf{Three-coordinate weight-$4$/$5$ closure.} When $u = 1$ and $P$ is independent of $E$ ($m = r - 2 \ge 2$), slicing by $F, G = \delta F, H = \delta G$ and Vandermonde common-hit cuts on thick curves yields $S'_b + \max\{27 D^2,\, 9 D^2 + 3 D(D + n) + \lfloor M(k+1)(k+2)(k+3) \rfloor\}$ with $M = 3nm^2/2 - 3m^3/4$, unconditionally closing all $r \le 4$ through $b = 20$ ($2.69 \times 10^{17}$) and all $EW$-free $r \le 5$ through $b = 10$ ($2.50 \times 10^{17}$).
-\end{enumerate}
-\end{theorem}
-
-The proof of~\eqref{eq:moving-deg} is remarkably clean: because $f(X) = v$ is nonconstant on $C$ and misses every component at infinity over $\overline{L}$, Hilbert-polynomial saturation preserves $\deg C$ on the $(l - 1)$-dimensional section, pulling back degree-$t$ functions on the section of $J$ to degree-$Dt$ functions on the section of $C$. For Item~2, any non-stable surface component of $R \cap V(F)$ off $P = 0$ has a one-dimensional regular local ring (a DVR) with uniformizer $t$ and $F = (\text{unit}) \cdot t^m$ ($m \le b D \le 2.35 \times 10^8 < p$); because $\delta t$ is a unit, the $m$-th $\delta$-derivative cuts the surface properly at cost $\le D + m n$, accounting for every true curve outside the true surfaces.
-
-\paragraph{Jacobian variational flows (weight~$3$ through $b = 30$ and weight~$4$).}
-In $v11$, on the three-coordinate chart for actual derivative weight $r = 3$ ($P = P(Y)$, $V = (a(Y)Z + d(Y))E + \sum_{j=0}^3 g_j(Y)Z^j$), vanishing of $N_{k+1}$ freezes $X$ into a polynomial trajectory $y(T)$ of degree $n \le k$ whose three-by-three initial-value Jacobian determinant $\mathrm{JF} = \det \partial(y, y', y''/2)/\partial(Y, Z, E)$ obeys
-\begin{equation}
-  \label{eq:jacobian-flow}
-  P(y)\, y''' \;=\; 3 a(y)\, y' y'' + 6 g_3(y)\, (y')^3, \qquad
-  \frac{\mathrm{JF}'}{\mathrm{JF}} \;=\; \frac{3 a(y)\, y'}{P(y)}.
-\end{equation}
-Comparing Laurent orders at the $s$ simple roots of $P$ forces $s n - (n - 1) \le \deg \mathrm{JF} \le 3n - 3$, hence \textbf{at most $s \le 3$ simple roots}, while multiple roots halve pole growth to $P_s^i P_r^{\lceil i/2 \rceil}$, capping Veronese mass at \textbf{$99/4$} and sealing \textbf{every weight-$3$ equation through $b = 30$} at $2.31 \times 10^{17}$ ($2.32 \times 10^{17}$ at $71.00$). In $v12$, this determinant law extends to weight~$4$ ($J'/J = 3 V_E / P$), forcing resonant critical degree $i = j + 2$ and determinant order $2 j$ in the proportional leading case while Theorem~\ref{thm:moving-eval} absorbs the entire vanishing-numerator branch directly.
-
-\paragraph{Translated power-pullback covers, multi-layer cuts, and late pivots.}
-At higher derivative weights, ordinary intersection $T_{b, D} = \lfloor b D L_b^2 \rfloor$ fails ($3.17 \times 10^{18}$ at $b = 30, D = 800$) because it weights all jet slots equally. In $v8$, lifting the indeterminate-$X$ Taylor recursion over $\overline{L(X)}$ via $Y_l = \lambda_l + z_l^{1 + la}$ ($0 \le l \le 3$, $w = 1 + 3a < p$, $d = b - 1 + 9a$, $c = 2d + a$) gives the weighted intersection price
-\begin{equation}
-  \label{eq:W8}
-  \left\lfloor
-    \frac{(b + 12a)(D + a W_{\mathrm{der}})\, N^2 (w + ck)^2}{A^2 (1 + a)(1 + 2a)(1 + 3a)}
-  \right\rfloor,
-\end{equation}
-slashing the degree-$30$ proper-intersection charge \textbf{$14.5\times$} ($3.17 \times 10^{18}$ to $2.19 \times 10^{17}$) and cutting the unrestricted fallback \textbf{$19.5\times$} ($4.53 \times 10^{22}$ to $2.32 \times 10^{21}$ at $70.65$, $2.34 \times 10^{21}$ at $71.00$). Pairing~\eqref{eq:W8} with $v8$ through $v11$'s rank and pivot tools closes three broad degree-$30$ regimes:
-\begin{itemize}[leftmargin=1.5em,itemsep=0.10em]
-  \item \textbf{Mixed and four-cap rank sweeps ($v8$ through $v10$).} Nested box $(540, 162, 86, 48)$ ($v8$) closes $b = 30$ at $1.63 \times 10^{17}$ for $\sum_x s_x \le 5{,}315{,}985$; mixed box $\mathcal{B}(800, 221, 156)$ ($v9$) lifts this to $5{,}449{,}985$ at $2.15 \times 10^{17}$ (plus a permutation test closing linear-$W$ $b = 30$ with $\deg_Y D(X, Y) \le 15$). Four-cap box $(981, 286, 206, 471)$ ($v10$, adding $q + 2e + 3j \le T$ via sandwich $J_- \le J \le J_+$) reaches $\sum_x s_x \le 5{,}494{,}297$ across all $152$ profiles at $2.67 \times 10^{17}$.
-  \item \textbf{Multi-layer received-value equations ($v10$ and $v11$).} Let $H_j$ be the maximum horizontal degree on homogeneous jet layer $b - j$. In $v10$, extracting $[t^{d-1} Z^{z+d-1} E^e W^j]$ ($d = b - H_0$) yields $d F(x) w_x + G(x) = 0$, forcing $\ge 43{,}537$ hits of order $< d$ per candidate (save one) and closing \textbf{all $b = 30$ equations with $H_0 \ge 9$} at $2.16 \times 10^{17}$. In $v11$, extending received-value operators across every layer proves $\sum_x s_x \le (b - j - H_j)N + 4(j K + 12)$, unconditionally closing $b = 30$ at $2.15 \times 10^{17}$ ($2.16 \times 10^{17}$ at $71.00$) whenever \textbf{$H_1 \ge 11$}, \textbf{$H_2 \ge 12$}, \textbf{$H_3 \ge 13$}, or \textbf{$(H_0 = 8, H_1 \ge 10)$}.
-  \item \textbf{Fourth-digit and quadratic 2D late pivots ($v9$ and $v10$).} Writing $G = t^{-s_x}\bar{R} = \sum_{q \ge 0} t^q G_q$, scalar $[\eta]G_0 \neq 0$ with $\operatorname{wt} G_q \le 4 + 3q$ ($(A)$, $v9$) closes any $b \le 30$ strictly below $\Bfull$ once $M \ge 95{,}696$ ($70.65$) or $96{,}167$ ($71.00$) sites pass. When $[\eta]G_0 = 0$ ($v10$), nonvanishing $a\binom{i}{3} - b_1\binom{i-1}{3}$ drops recursion to two digits $(c_1, c_2)$ and \textbf{quadratic per-site cost $J = \lfloor 9 U^2 / 2 \rfloor$}, closing \emph{any} $b \le 30$ from just $M = N - A + 1$ sites ($83{,}337$ at $70.65 \implies 1.47 \times 10^{16}$; $83{,}676$ at $71.00 \implies 1.48 \times 10^{16}$).
-\end{itemize}
-
-\subsection{Logarithmic-Derivative Separation, Wronskians, and Moving Multipliers}
-\label{subsec:wronskian}
-
-Our unified $v4$ closer uncovered four concrete irreducible degree-$30$ adversaries that defeated pure infinity + Cano + single-tail-cut bounds: $M_1$ ($v5$ moving-center equation, raw loss $> 40 U^3$), $M_2 = R_{\mathrm{mult3}}^{(P)}$ (triple root with $d_Q = 30$, costing $2.76 \times 10^{17}$ even at $1\times$), $M_3 = R_{E1\text{-}S}^{(P)}$ (whole singular line mixing $(T, U)$ with $S(c) = 1 + c^{28}$, costing $2.90 \times 10^{17}$ even at $1\times$), and $R_{\mathrm{delay}}$ (first nonzero formal tail delayed to $n_0 = 3{,}062{,}531 > 22k$). Every single one of these four adversaries collapses in $v6$ to \textbf{at most one polynomial solution}, even \emph{before} imposing the received word.
-
-The mechanism comes in two crisp steps. First, for $M_1$ and $M_2$, the cleared quotient $P^6 (g/P)^{[3]}$ has exact order~$2$ at any simple root~$r$ of $P$ where $g(r) \neq 0$, whereas the other terms have order~$0$ or at least~$6$ (or a multiple of~$12$). No cancellation is possible, so $g$ vanishes at all $A > k$ roots of $P$, forcing $g \equiv 0$ ($1$ solution on $M_1$, and $0$ or $1$ on $M_2$). Second, for $M_3$ and $R_{\mathrm{delay}}$, write the full identity as $T + Z + E = 0$ with $X^e \mid T$, $Z = \prod B_j^{q_j}$, and $\deg E \le d$. Applying $\mathcal{D}(V) = B V' - C V$ (with $B = \prod B_j$, $C = \sum q_j B_j' \prod_{i \neq j} B_i$) kills $Z$, so $\mathcal{D}(E) = -\mathcal{D}(T)$ has order at least $e - 1$ and degree at most $d + \deg B - 1$. Whenever $d + \sum \deg B_j < e$ (condition $(G1)$), both vanish, forcing $T = 0$ or $E = 0$. On $M_3$ this yields $g = 0$ (unique solution $X^k$, strengthening an independent $P$-root Taylor chart bound of $6.32 \times 10^{16}$), and on $R_{\mathrm{delay}}$ it leaves only $X^{k-1}$.
-
-In $v7$, we removed the power-of-$X$ gap $X^e \mid T$ altogether by homogenizing evaluated cores $C_i(f)$ of $R = \sum_{i=1}^s C_i^m H_i$ ($s \ge 3$) to binary forms of degree $ak$:
-
-\begin{theorem}[Projective Wronskian Circuit Elimination; $v7$]
-\label{thm:wronskian}
-Suppose $R = \sum_{i=1}^s C_i^m H_i$ ($s \ge 3$) is coprime to every factor $C_i, H_i$ (and to every pair sum $Z_1 + Z_j$ when $s$ is even). Assume that on every solution with all terms nonzero, the homogenized common divisor of every triple of cores $C_i(f)$ has degree at most $G$ satisfying
-\begin{equation}
-  \label{eq:T1}
-  b \;\ge\; s\big(h + (s - 2)a\big), \qquad (m - t + 2)(t a k - G) \;>\; (t - 1)(b k - t + 2) \quad (3 \le t \le s).
-\end{equation}
-Then no minimal linear dependence (circuit) of $t \ge 3$ terms can occur: all terms must cancel in pairs, and a logarithmic-derivative Taylor chart bounds the entire list across all $421$ verified integer profiles through $b = 30$ by $5.27 \times 10^{16}$ at $70.65$~bits ($5.29 \times 10^{16}$ at $71.00$~bits).
-\end{theorem}
-
-The proof is strikingly short: any $r = t - 1$ terms of a minimal circuit form a basis whose binary Wronskian has projective degree $r(bk - r + 1)$ yet vanishes to order at least $(m - r + 1)(t a k - G)$ by omitting the core of smallest order at each projective point, contradicting~\eqref{eq:T1}. A companion distributed-vanishing criterion $(T5)$ covers arbitrary non-power remainders $R = T + Z + E$ with $D(X) \mid T$ ($l$ distinct roots, $\deg D = e$) whenever $d + q \le e - l$, closing the full list at $2.37 \times 10^{17}$ ($2.38 \times 10^{17}$ at $71.00$~bits). Finally, $v8$ extends terminal factorization to singular leading lines with \emph{nonconstant multipliers} $A_* Q^m = T^q B_*$ ($m \in \{2, 3\}$, condition $(T8)$), pricing omitted scalar fibers separately to cover all $9{,}900$ checked quintic shapes at $2.51 \times 10^{17}$ ($2.53 \times 10^{17}$ at $71.00$) and a degree-$30$ ($m = 3$) profile at $2.44 \times 10^{17}$ ($2.46 \times 10^{17}$ at $71.00$).
-
-\section{The Exact Open Frontier: Isolated Solutions in Degrees Ten Through Thirty}
+\section{The Remaining Open Problem}
 \label{sec:frontier}
 
-Eleven rounds of building adversaries and breaking them have pushed unconditional closure through degree nine, all actual weight-$3$ equations through degree thirty, all weight-$\le 4$ equations through degree twenty, all cubic-$W$ equations through degree eleven, and every vanishing-numerator equation or positive-dimensional family through degree thirty.
+Every piece of the concrete order-three puzzle is now either unconditionally sealed or sharply localized. Lean~4 locks down $b \le 4$, $b \ge 31$, outer heights, moving factors, and ordinary hits. Moving evaluations wipe out every vanishing-numerator equation ($55.29\Tunit$) and every positive-dimensional family together with zero separants ($27.73\Tunit$) through $b = 30$. Paired rank, cones, variational flows, and grouped resultants seal all degrees through nine, all quadratic- and cubic-$W$ decics, unrestricted decics through $h = 2{,}001$ ($70.65$~bits), all $r \le 3$ ($b \le 30$), $r \le 4$ ($b \le 20$), $EW$-free $r \le 5$ ($b \le 11$), and uniform top-layer cuts through $b = 30$.
 
-\paragraph{Two obstructions broken: the $v7$ quintic and the $v9$ balanced-margin barrier.}
-In $v7$, we built an irreducible $(5, 9, 6, 3)$ quintic $R = Y(Y - Q)(LY)^3 + U - B Y^2 + \sum_{r = 1}^{3} C_r Y (Q Y_r - Y Q_r)$ with $Q = \prod_{x=1}^{k - 6}(X - x)$, two accepted solutions $0$ and $Q$, $H_x \equiv 0$, vanishing first gradient on $V_0^2(LV)^3$, and exceptional roots $1, 7, 8$. In $v8$, it fell twice: unconditionally at $2.39 \times 10^{17}$ (Theorem~\ref{thm:uncond-b9}), and by Euler degree comparison proving across $340$ thresholds ($45{,}871{,}100$ pairs) that \textbf{$\{0, Q\}$ are its only polynomial solutions} through degree~$k$ (quadratic perturbations $\le 2.29 \times 10^{16}$).
+What remains open is remarkably concrete. At $b = 10$, the first unresolved case is one linear-$W$, weight-$5$, $8{\times}1$ squarefree $EW$ pattern with vanishing affine polar $U \equiv 0$ past $h = 2{,}001$ ($70.65$~bits; $1{,}572$ at $71.00$). Beyond degree ten, the frontier consists strictly of \textbf{isolated nonzero-separant points} in $11 \le b \le 30$ (with $241.94\Tunit$ isolated allowance) satisfying $r \ge 5$ ($b \le 20$) or $r \ge 4$ ($b \ge 21$), $u \le 2$ ($b = 11$), low top-layer $H_0$, $\sum s > 5{,}635{,}694$ at $b = 30$, and non-localized singular cones.
 
-In $v9$, we uncovered a sharp numerical boundary at degree thirty. Take $(b, H, c) = (30, 12, 6)$ in $\mathcal{B} = (800, 221, 156)$ with cofactor $\mathcal{C} = (770, 209, 150)$, and give every site uniform order $21$ at $71.00$~bits ($22$ at $70.65$, even at $k = 132{,}838$). With $F(M) = \sum_{i = 0}^{800} a_i (M - k i)_+$ and $T(l) = J_{\mathcal{B}}(l) - J_{\mathcal{C}}(l - 21)$, exact checking through $l = 1{,}906$ proves $F(A l) < N T(l)$ for all $l \ge 1$ (peak $-2.36 \times 10^{11}$ at $l = 1$). By convexity of $F$, any site lengths $l_x \ge 0$ on balanced $A$-hit margins obey
-\begin{equation}
-  \label{eq:balance-barrier}
-  F(M) \;\le\; F\!\left(\frac{A}{N}\sum_x l_x\right) \;\le\; \frac{1}{N}\sum_x F(A l_x) \;\le\; \sum_x T(l_x),
-\end{equation}
-so variable lengths alone on balanced margins cannot separate this box even on the six-monomial support $\{Y^{30},\allowbreak Y^{21}Z^9,\allowbreak Y^{27}W^3,\allowbreak Y^{24}E^6,\allowbreak Y^{17}Z^{12},\allowbreak 1\}$ ($H_0 = 9$). Remarkably, \textbf{$v10$ and $v11$'s multi-layer received-value cuts bypassed~\eqref{eq:balance-barrier} across $H_0 \ge 9$, $H_1 \ge 11$, $H_2 \ge 12$, $H_3 \ge 13$, and $(H_0 = 8, H_1 \ge 10)$}: extracting $d F(x) w_x + G(x) = 0$ forces $\ge 43{,}537$ hits of order $< 21$ per candidate (save one), shattering balanced order-$21$ incidence and closing those degree-$30$ classes at $2.15 \times 10^{17}$ to $2.16 \times 10^{17}$.
-
-\paragraph{What actually remains open: isolated nonzero-separant points only.}
-By Theorem~\ref{thm:moving-eval}, \textbf{no positive-dimensional polynomial family and no vanishing-numerator equation remains open anywhere in $5 \le b \le 30$}: zero-separant candidates plus every true surface and curve cost at most $2.77 \times 10^{16}$ across all $W$-degrees, leaving $2.42 \times 10^{17}$ pure allowance for isolated nonzero-separant points. Together with Theorem~\ref{thm:uncond-b9} and Lean~4 ($b \ge 31$), the first open case is \textbf{degree ten ($b = 10$)}: isolated nonzero-separant points with $u \le 2$ and $r \ge 5$ (with $EW$ present if $r = 5$; fallback $3.59 \times 10^{20}$ at $70.65$, $3.61 \times 10^{20}$ at $71.00$; $5.87 \times 10^{16}$ if the site test passes). Across $10 \le b \le 30$, any surviving equation must be isolated with $r \ge 5$ ($b \le 20$) or $r \ge 4$ ($b \ge 21$), $u \le 2$ ($b \le 11$), low top-layer horizontal degrees ($H_0 \le 8, H_1 \le 10, H_2 \le 11, H_3 \le 12$, excluding $(8, \ge 10)$ at $b = 30$), $\sum_x s_x > 5.49 \times 10^6$, too few fourth-digit or 2D late-pivot sites, and non-localized singular cones (fallback $2.32 \times 10^{21}$ / $2.34 \times 10^{21}$).
-
-\begin{calloutbox}[colback=ambertint,colframe=amberaccent]{Open Problem (Isolated Nonzero-Separant Points: Degrees Ten Through Thirty)}
-Prove an upper bound strictly below the remaining $2.42 \times 10^{17}$ isolated allowance (after Theorem~\ref{thm:moving-eval}'s $2.77 \times 10^{16}$ family and zero-separant charge) for \textbf{isolated nonzero-separant polynomial solutions} of irreducible order-three equations~\eqref{eq:ode} across $10 \le b \le 30$ and $201 \le h \le 3{,}849$ at $A = 178{,}808$, where $r \ge 5$ ($b \le 20$) or $r \ge 4$ ($b \ge 21$), $u \le 2$ ($b \le 11$), and top-layer horizontal degrees stay small. Concrete bridges: (a)~tighten isolated prolongation cuts beyond Theorem~\ref{thm:moving-eval}'s $b = 20$ ($r = 4$) and $b = 10$ ($r = 5$) thresholds, (b)~extend paired matched-grade rank and simultaneous resultants from $b = 9$ into $b \ge 10$, and (c)~push multi-layer cuts and four-cap rank across the remaining isolated wedge.
+\begin{calloutbox}[colback=medtint,colframe=ink]{Open Problem (Isolated Nonzero-Separant Points: Degrees Ten Through Thirty)}
+Prove an upper bound strictly below the remaining $241.94\Tunit$ isolated allowance (after Theorem~\ref{thm:moving-eval}'s $27.71\Tunit$ family and zero-separant charge) for \textbf{isolated nonzero-separant polynomial solutions} of irreducible order-three equations~\eqref{eq:ode} across $201 \le h \le 3{,}849$ at $A = 178{,}808$: first closing the single $b = 10$ linear-$W$ $8{\times}1$ squarefree $EW$ residual with $U \equiv 0$ above $h = 2{,}001$, and then closing isolated points in $11 \le b \le 30$ ($r \ge 5$ for $b \le 20$, $r \ge 4$ for $b \ge 21$, low top-layer $H_0$). Concrete bridges: (a)~exploit the forced grade-$6$ identity $3 B^{[3]} + 8 C^{[2]} + 18 D^{[1]} = 0$ on the $U \equiv 0$ decic, (b)~construct proper auxiliary equations $Q$ ($d \le 131$, or $32{,}086$ under two proper cuts) or nonstable curve witnesses ($e_C \le 102$ general, $533$ linear-$W$) triggering Theorem~\ref{thm:nakayama}, and (c)~pair saturation-safe prolongation cuts with matched-grade rank beyond the $r = 4, 5$ sharpness walls of Theorem~\ref{thm:sharpness}.
 \end{calloutbox}
 
-From $v2$ through $v12$, each explicit obstruction exposed why one tool stopped and sparked the next geometric shift. Pairing the view from infinity with paired matched-grade rank, moving-evaluation degree bounds, and Jacobian variational flows has moved concrete order-three Reed-Solomon list decoding from $18$ orders of magnitude out of reach to complete unconditional closure through degree nine, all weight-$3$ through thirty, all weight-$\le 4$ through twenty, and full elimination of every positive-dimensional family through degree thirty.
+Changing the vantage point from finite sites to infinity and to an indeterminate moving point has moved concrete order-three Reed-Solomon list decoding from $18$ orders of magnitude out of reach to complete unconditional closure through degree nine, full quadratic- and cubic-$W$ closure at degree ten, and the exact reduction of degrees ten through thirty to isolated points. Whether the final isolated frontier yields to low-degree Nakayama curve witnesses or to deeper paired-rank cancellations, the map of the terrain is now exact.
 
 \clearpage
 \appendix
 \section{Formal Verification Map and Exact Reproducibility}
 \label{app:repro}
 
-This appendix provides the exact machine-checked Lean~4 module map omitted from the main narrative (Table~\ref{tab:lean-map}), the exact full-precision integer verification ledger for our $v4$ through $v12$ proof archives (Table~\ref{tab:exact-int}), and the public artifact and replay protocol. Every Lean identifier in Table~\ref{tab:lean-map} has been verified verbatim in the live compiled \code{.lean} sources; every integer in Table~\ref{tab:exact-int} has been verified verbatim against the corresponding \code{verification.txt} or \code{centibits.csv} replay output.
+This appendix records the verbatim-verified Lean~4 module map omitted from the main narrative (Table~\ref{tab:lean-map}), the public artifact repository and exact replay protocol, and the full-precision 18-digit integer verification ledger (Table~\ref{tab:exact-int}). Every Lean identifier in Table~\ref{tab:lean-map} has been verified verbatim in the live compiled \code{.lean} files; every integer in Table~\ref{tab:exact-int} has been verified verbatim against the live \code{koala\_v13} archive (including its pinned nested archives), \code{koala\_v4\_closer}, or \code{ScalarGraph7065.lean}.
 
 \begin{table}[!htbp]
 \centering
@@ -628,7 +698,7 @@ This appendix provides the exact machine-checked Lean~4 module map omitted from 
 \label{tab:lean-map}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.04}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}p{5.55cm}Y@{}}
 \toprule
 \textbf{Module(s)} & \textbf{Verified Key Theorems} & \textbf{Certified Role} \\
@@ -654,7 +724,7 @@ This appendix provides the exact machine-checked Lean~4 module map omitted from 
 \codesm{QuadRouteSuite7065} &
   \codesm{suite6Bands7065\_covers},\newline
   \codesm{suite3\_subT\_range2\_7065} &
-  Certified 36-band moving-factor closure across all $201 \le h \le 3{,}849$ (peak $\le 2.62 \times 10^{17}$). \\
+  Certified 36-band moving-factor closure across all $201 \le h \le 3{,}849$ (peak $\le 262\Tunit$). \\
 \codesm{GraphSurface2InA4\_7065} &
   \codesm{share3\_all\_order3},\newline
   \codesm{lengthAt5\_ge\_mul\_of\_level},\newline
@@ -669,62 +739,66 @@ This appendix provides the exact machine-checked Lean~4 module map omitted from 
 \codesm{QuadSupport3Cap7065} &
   \codesm{quad\_support\_3cap\_bound\_7065},\newline
   \codesm{quad\_support\_rb20\_rj4\_le\_7065} &
-  Three-cap $(L, U, C)$ support charts sealing $b \le 4$ plus $(b \le 20, r_j \le 4)$ and $(b \le 11, r_j \le 5)$. \\
+  Three-cap $(L, U, C)$ support charts sealing $b \le 4$ plus $(b \le 20, r \le 4)$ and $(b \le 11, r \le 5)$. \\
 \codesm{QuadWeightedBezout7065},\newline
 \codesm{QuadOrdinary7065} &
   \codesm{weighted\_iso\_card\_le\_three},\newline
   \codesm{ordinary\_window2\_rb30\_rj12\_7065} &
-  Power-pullback weighted Bezout; caps ordinary hits at $2 \times 10^{17}$ and forces $\ge 163{,}305$ singular hits. \\
+  Power-pullback weighted Bezout; caps ordinary hits at $200\Tunit$ and forces $\ge 163{,}305$ singular hits. \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\vspace{-4pt}
+\paragraph{Public artifact repository and exact replay protocol.}
+All proofs, Lean~4 modules, and exact verifiers are publicly archived at \url{https://github.com/jonashertner/view-from-infinity-rs}:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.05em,topsep=2pt]
+  \item \code{lean4/}: the complete unified stack of $704$ distinct Lean~4 modules ($682{,}080$~LOC), verified via \code{lake build} and \code{lake env leanchecker} under standard axioms only.
+  \item \code{koala\_v4\_closer/}: exact Python~3.12 standard-library replay of unified centered descent ($B = 19$ globally, $B = 2$ at $b = 5$) and Cano/Riemann-Roch controls (\code{sh run.sh} $\to$ \code{EXACT\_DIFF\_ZERO}).
+  \item \code{proofs\_v13/} and Release \code{v1.0}: unpacked human-readable proofs and byte-exact \code{koala\_v13.zip} (with embedded predecessor archives), carrying SHA-256 digests:\\
+  \hspace*{1em}\code{koala\_v13.zip}: \codesm{93ffa367ef186b2c0f9c8f9584dfc80cca70bcdccc9d088c02b11c01185ae09f}\\
+  \hspace*{1em}\code{koala\_v12.zip}: \codesm{5ce0f64afeb422b404a4495529e7052adcffd3aa05331b309693fd68f769ff25}\\
+  \hspace*{1em}\code{koala\_foundations.zip}: \codesm{f1ec44454453aec050da6d10f1765cc9163a6bf6608eab3c2a2ce5bf1b421461}\\
+  Executing \code{sh run.sh} inside \code{koala\_v13} checks all manifests and SHA-256 pins, recursively replays pinned ancestors (including Controls~$1$ through~$6$), runs all $17$ exact Python~3.12 standard-library scripts with zero floats and zero true division across $18{,}245$ grid rows ($1{,}202$ cap tuples, $3{,}649$ heights, $36$ centibit thresholds), verifies \code{verification.txt} and all three CSV tables byte for byte, and terminates with \code{EXACT\_DIFF\_ZERO}.
+\end{itemize}
+A companion note \code{lean.md} inside \code{koala\_v13} outlines a $15$-file Lean~4 blueprint for the differential-cut, curve-witness, clearing, higher-rank, and degree-$10$ theorems; those uncompiled plans stay strictly separate from the $704$ kernel-checked Tier~I modules in Table~\ref{tab:lean-map}.
 
 \begin{table}[!t]
 \centering
-\caption{Exact full-precision integer verification ledger from \code{koala\_v4} through \code{koala\_v12} and \code{koala\_v4\_closer} (all verified with zero floats, zero true division, and status \code{EXACT\_DIFF\_ZERO}). Fixed comparison allowance: $\Bfull = 269{,}648{,}998{,}068{,}151{,}729$.}
+\caption{Exact full-precision integer verification ledger across Lean~4, \code{koala\_v4\_closer}, and \code{koala\_v13} with its pinned ancestors (zero floats, zero true division, status \code{EXACT\_DIFF\_ZERO}). Fixed comparison allowance: $\Bfull = 269{,}648{,}998{,}068{,}151{,}729$.}
 \label{tab:exact-int}
 \scriptsize
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{2.4pt}
 \renewcommand{\arraystretch}{0.95}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.25cm}rrY@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.40cm}rrY@{}}
 \toprule
-\textbf{Theorem / Test (Archive)} & \textbf{Exact $70.65$ Value} & \textbf{Exact $71.00$ Value} & \textbf{Condition / Note} \\
+\textbf{Theorem / Test} & \textbf{Exact $70.65$ Value} & \textbf{Exact $71.00$ Value} & \textbf{Scope / Exact Note} \\
 \midrule
 Scalar list closure (Lean~4) & $5{,}218{,}167{,}651{,}431{,}844$ & N/A & Unconditional ($h \le 0$). \\
-\textbf{All $b = 5$ quintics ($v8$)} & $\mathbf{239{,}354{,}716{,}177{,}746{,}836}$ & $\mathbf{240{,}702{,}112{,}412{,}487{,}960}$ & \textbf{100\% uncond., all $h \le 3{,}849$ \& words.} \\
-\textbf{All $b = 6$ sextics ($v9$)} & $\mathbf{196{,}857{,}553{,}914{,}723{,}081}$ & $\mathbf{197{,}945{,}520{,}982{,}196{,}972}$ & \textbf{100\% uncond.\ ($u \ge 2$: $18{,}855{,}333{,}625{,}575{,}169$).} \\
-\textbf{All $b = 7$ degree-$7$ ($v10$)} & $\mathbf{267{,}972{,}729{,}882{,}497{,}538}$ & $\mathbf{269{,}498{,}604{,}662{,}787{,}483}$ & \textbf{Wt $\ge 4$: $189{,}468{,}821{,}593{,}758{,}125$; $u \ge 2$: $31{,}715{,}076{,}673{,}119{,}411$.} \\
-\textbf{All $b = 8$ octics ($v11$)} & $\mathbf{259{,}579{,}612{,}549{,}543{,}056}$ & $\mathbf{261{,}061{,}028{,}759{,}393{,}093}$ & \textbf{$u=2$: $74{,}179{,}305{,}060{,}691{,}099$; $u=3$: $49{,}394{,}443{,}288{,}088{,}343$.} \\
-\textbf{All $b = 9$ degree-$9$ ($v12$)} & $\mathbf{242{,}699{,}799{,}839{,}826{,}354}$ & $\mathbf{243{,}622{,}686{,}975{,}893{,}576}$ & \textbf{$u=2$: $86{,}943{,}581{,}331{,}064{,}158$; $u=3$: $72{,}668{,}116{,}207{,}963{,}739$.} \\
-\textbf{All $N_{k+1} \equiv 0$, $b \le 30$ ($v12$)} & $\mathbf{55{,}269{,}014{,}167{,}399{,}568}$ & $\mathbf{55{,}290{,}565{,}777{,}875{,}626}$ & \textbf{100\% uncond.\ full list, all $W$-deg.\ ($S'_b + 27 b D^2$).} \\
-\textbf{Zero-sep.\ + families ($v12$)} & $\mathbf{27{,}712{,}710{,}940{,}447{,}328}$ & $\mathbf{27{,}734{,}262{,}550{,}923{,}386}$ & \textbf{Pos.-dim.\ ($b \le 30$; $241{,}936{,}287{,}127{,}704{,}401$ isol.\ room).} \\
-\textbf{All wt $\le 4$, $b \le 20$ ($v12$)} & $\mathbf{268{,}587{,}643{,}963{,}551{,}393}$ & $\mathbf{268{,}599{,}997{,}024{,}164{,}454}$ & \textbf{$r \le 5$ $EW$-free $b \le 10$: $249{,}582{,}905{,}873{,}846{,}594$.} \\
-\textbf{All wt-$3$, $b \le 30$ ($v11$)} & $\mathbf{231{,}341{,}215{,}576{,}977{,}725}$ & $\mathbf{232{,}220{,}910{,}659{,}113{,}550}$ & \textbf{100\% uncond.\ actual $r = 3$ (mass $\le 99/4$).} \\
-\textbf{Cubic-$W$ $b \le 11$ ($v11$)} & $\mathbf{246{,}484{,}638{,}634{,}858{,}610}$ & $\mathbf{247{,}421{,}917{,}945{,}465{,}599}$ & \textbf{$b = 10$: $102{,}028{,}091{,}457{,}810{,}554$ / $102{,}416{,}062{,}159{,}558{,}612$.} \\
-$v4$ barrier broken ($v5$) & $194{,}001{,}536{,}888{,}779{,}973$ & $194{,}739{,}244{,}640{,}043{,}760$ & $v4$ lower: $280{,}267{,}095{,}135{,}522{,}853$ ($5/2 \to 13/6$). \\
-Worst $(1,2)$ / partition ($v5$) & $261{,}198{,}910{,}206{,}901{,}827$ & $262{,}690{,}173{,}060{,}502{,}032$ & $(9b/8)U^3$; worst $(1,2)$: $247{,}010{,}327{,}430{,}230{,}617$. \\
-Unified descent $B=19$ ($v4$ closer) & $265{,}212{,}241{,}199{,}040{,}779$ & $266{,}714{,}931{,}979{,}649{,}253$ & Global $b \le 30$; $B=2$ ($b=5$): $223{,}049{,}943{,}480{,}069{,}633$. \\
-Moving-center example ($v5$) & $29{,}315{,}253{,}670{,}808{,}285$ & $29{,}482{,}623{,}239{,}113{,}583$ & $(B2)$: $567{,}326{,}484{,}055$; $M_3$: $63{,}201{,}798{,}040{,}707{,}026$. \\
-Physical-order $b = 30$ ($v8$) & $163{,}345{,}998{,}555{,}883{,}055$ & $163{,}967{,}135{,}899{,}176{,}530$ & $\sum s_x \le 5{,}315{,}985$; small $R_W$ ($v7$): $263{,}083{,}812{,}987{,}275{,}593$. \\
-Multi-layer $b = 30$ ($v10/v11$) & $214{,}754{,}417{,}980{,}079{,}464$ & $215{,}571{,}040{,}318{,}731{,}593$ & $H_1 \ge 11, H_2 \ge 12, H_3 \ge 13, (8, \ge 10)$ ($H_0 \ge 9$: $+1$). \\
-4-cap rank $b = 30$ ($v10$) & $\le 266{,}636{,}351{,}732{,}553{,}410$ & $266{,}636{,}351{,}732{,}553{,}410$ & $\sum s_x \le 5{,}494{,}297$ across all $152$ profiles. \\
-Fourth-digit test $(A)$ ($v9$) & $269{,}640{,}678{,}653{,}286{,}696$ & $269{,}635{,}242{,}530{,}785{,}553$ & Any $b \le 30$; $M \ge 95{,}696$ ($70.65$) / $96{,}167$ ($71.00$). \\
-2D late-pivot test ($v10$) & $14{,}672{,}882{,}234{,}996{,}223$ & $14{,}788{,}590{,}770{,}888{,}232$ & Any $b \le 30$; $M \ge 83{,}337$ ($70.65$) / $83{,}676$ ($71.00$). \\
-Projective Wronskian $(T4)$ ($v7$) & $52{,}650{,}550{,}880{,}038{,}211$ & $52{,}850{,}758{,}681{,}952{,}658$ & $(T5)$: $236{,}913{,}286{,}117{,}759{,}138$; $(T8)$: $244{,}111{,}420{,}714{,}533{,}305$. \\
-Open degree-$10$ $b = 10$ ($v12$) & $359{,}340{,}899{,}164{,}137{,}061{,}303$ & $361{,}392{,}482{,}358{,}421{,}287{,}021$ & First open (isol.\ $u \le 2, r \ge 5$); $58{,}673{,}519{,}312{,}193{,}662$ site test. \\
-Unrestricted fallback $b = 30$ ($v8/v12$) & $2{,}323{,}167{,}760{,}674{,}330{,}240{,}698$ & $2{,}336{,}431{,}410{,}812{,}685{,}063{,}954$ & $19.5\times$ below $v4$'s $4.53 \times 10^{22}$ via $(W8)$. \\
+\textbf{All $b = 5$ quintics} & $\mathbf{239{,}354{,}716{,}177{,}746{,}836}$ & $\mathbf{240{,}702{,}112{,}412{,}487{,}960}$ & \textbf{100\% uncond., all $h \le 3{,}849$ \& words.} \\
+\textbf{All $b = 6$ sextics} & $\mathbf{196{,}857{,}553{,}914{,}723{,}081}$ & $\mathbf{197{,}945{,}520{,}982{,}196{,}972}$ & \textbf{100\% uncond.\ ($u \ge 2$: $18{,}855{,}333{,}625{,}575{,}169$).} \\
+\textbf{All $b = 7$ degree-$7$} & $\mathbf{267{,}972{,}729{,}882{,}497{,}538}$ & $\mathbf{269{,}498{,}604{,}662{,}787{,}483}$ & \textbf{100\% uncond.\ ($u \ge 2$: $31{,}715{,}076{,}673{,}119{,}411$).} \\
+\textbf{All $b = 8$ octics} & $\mathbf{259{,}579{,}612{,}549{,}543{,}056}$ & $\mathbf{261{,}061{,}028{,}759{,}393{,}093}$ & \textbf{$u=2$: $74{,}179{,}305{,}060{,}691{,}099$; $u=3$: $49{,}394{,}443{,}288{,}088{,}343$.} \\
+\textbf{All $b = 9$ degree-$9$} & $\mathbf{242{,}699{,}799{,}839{,}826{,}354}$ & $\mathbf{243{,}622{,}686{,}975{,}893{,}576}$ & \textbf{$u=2$: $86{,}943{,}581{,}331{,}064{,}158$; $u=3$: $72{,}668{,}116{,}207{,}963{,}739$.} \\
+\textbf{Decics $b = 10, u = 2$} & $\mathbf{106{,}112{,}503{,}129{,}385{,}854}$ & $\mathbf{106{,}112{,}503{,}129{,}385{,}854}$ & \textbf{100\% uncond., all $3{,}649$ heights ($+163.54\Tunit$ slack).} \\
+\textbf{Decics $b = 10$ unrestr.} & $\mathbf{239{,}479{,}279{,}472{,}382{,}321}$ & $\mathbf{237{,}176{,}716{,}483{,}080{,}219}$ & \textbf{Through $h = 2{,}001$ ($70.65$) / $1{,}572$ ($71.00$); $44/55$ $EW$ full.} \\
+\textbf{All $N_{k+1} \equiv 0$, $b \le 30$} & $\mathbf{55{,}269{,}014{,}167{,}399{,}568}$ & $\mathbf{55{,}290{,}565{,}777{,}875{,}626}$ & \textbf{100\% uncond.\ full list, all $W$-deg.\ ($S'_b + 27 b D^2$).} \\
+\textbf{Zero-sep.\ + families ($b \le 30$)} & $\mathbf{27{,}712{,}710{,}940{,}447{,}328}$ & $\mathbf{27{,}734{,}262{,}550{,}923{,}386}$ & \textbf{All pos.-dim.\ families ($241{,}936{,}287{,}127{,}704{,}401$ isol.\ room).} \\
+\textbf{All wt-$3$, $b \le 30$} & $\mathbf{231{,}341{,}215{,}576{,}977{,}725}$ & $\mathbf{232{,}220{,}910{,}659{,}113{,}550}$ & \textbf{100\% uncond.\ actual $r = 3$ (mass $\le 99/4$).} \\
+\textbf{All wt $\le 4$, $b \le 20$} & $\mathbf{268{,}587{,}643{,}963{,}551{,}393}$ & $\mathbf{268{,}599{,}997{,}024{,}164{,}454}$ & \textbf{100\% uncond.; linear-$E$ tilt $b = 30$: $193{,}544{,}475{,}119{,}543{,}762$.} \\
+\textbf{$EW$-free wt $\le 5$, $b \le 11$} & $\mathbf{251{,}628{,}931{,}036{,}194{,}976}$ & $\mathbf{251{,}633{,}051{,}431{,}967{,}449}$ & \textbf{100\% uncond.\ ($+18.02\Tunit$ slack); $b = 10$: $249{,}582{,}905{,}873{,}846{,}594$.} \\
+\textbf{Cubic-$W$ $b \le 11$} & $\mathbf{246{,}484{,}638{,}634{,}858{,}610}$ & $\mathbf{247{,}421{,}917{,}945{,}465{,}599}$ & \textbf{$b = 10$: $102{,}028{,}091{,}457{,}810{,}554$ / $102{,}416{,}062{,}159{,}558{,}612$.} \\
+\textbf{Uniform $H_0$ ladder ($11..30$)} & $\mathbf{\le 204{,}683{,}731{,}990{,}166{,}998}$ & $\mathbf{204{,}683{,}731{,}990{,}166{,}998}$ & \textbf{$b = 30$ ($H_0 \ge 9$ or $\sum s \le 5{,}635{,}694$): $201{,}999{,}319{,}969{,}823{,}263$.} \\
+Isolated $Q$ ($b = 30, d \le 131$) & $268{,}372{,}162{,}683{,}502{,}028$ & $268{,}393{,}714{,}293{,}978{,}086$ & Cond.; $e = 0$ ($d \le 26{,}472$): $269{,}643{,}127{,}813{,}100{,}284$. \\
+Curve witness ($b = 30, e_C \le 102$) & $268{,}362{,}427{,}225{,}175{,}078$ & $268{,}383{,}978{,}835{,}651{,}136$ & Cond.; lin.-$W$ ($e_C \le 533$): $269{,}305{,}521{,}160{,}672{,}646$. \\
+Omitted-slot partition & $261{,}198{,}910{,}206{,}901{,}827$ & $262{,}690{,}173{,}060{,}502{,}032$ & $(9b/8)U^3$; barrier $280{,}267{,}095{,}135{,}522{,}853 \to 194{,}001{,}536{,}888{,}779{,}973$. \\
+Unified descent ($B = 19$) & $265{,}212{,}241{,}199{,}040{,}779$ & $266{,}714{,}931{,}979{,}649{,}253$ & Global $b \le 30$; $B = 2$ ($b = 5$): $223{,}049{,}943{,}480{,}069{,}633$. \\
+Wronskians \& 2D late pivot & $52{,}650{,}550{,}880{,}038{,}211$ & $52{,}850{,}758{,}681{,}952{,}658$ & $421$ profiles; 2D late pivot: $14{,}672{,}882{,}234{,}996{,}223$. \\
+Open decic $b = 10$ ($h = 3{,}849$) & $359{,}340{,}899{,}164{,}137{,}061{,}303$ & $361{,}392{,}482{,}358{,}421{,}287{,}021$ & First open ($8{\times}1, U \equiv 0$, $h > 2{,}001$ / $1{,}572$). \\
+Unrestricted fallback ($b = 30$) & $2{,}323{,}167{,}760{,}674{,}330{,}240{,}698$ & $2{,}336{,}431{,}410{,}812{,}685{,}063{,}954$ & $19.5\times$ below $4.53 \times 10^{22}$ via~\eqref{eq:W8}. \\
 \bottomrule
 \end{tabularx}
 \end{table}
-
-\paragraph{Public artifact repository and exact replay protocol.}
-All proofs, Lean~4 modules, and exact verifiers are publicly archived at \url{https://github.com/jonashertner/view-from-infinity-rs}:
-\begin{itemize}[leftmargin=1.5em,itemsep=0.14em]
-  \item \code{lean4/}: the complete unified stack of $704$ distinct Lean~4 modules ($682{,}080$~LOC), verified via \code{lake build} and \code{lake env leanchecker} under standard axioms only.
-  \item \code{koala\_v4\_closer/}: exact standard-library Python~3.12 replay of unified centered descent ($B = 19$ globally, $B = 2$ at $b = 5$) and Cano/Riemann-Roch controls (\code{sh run.sh} $\to$ \code{EXACT\_DIFF\_ZERO}).
-  \item \code{proofs\_v12/} and Release \code{v1.0}: unpacked human-readable proofs and byte-exact \code{koala\_v12.zip} (SHA-256 \codesm{5ce0f64afeb422b404a4495529e7052adcffd3aa05331b309693fd68f769ff25}). Executing \code{sh run.sh} inside \code{koala\_v12} checks all manifests and embedded SHA-256 pins, recursively replays \code{koala\_v2} through \code{koala\_v11} (including Controls~$1$ through~$6$), runs all $9$ new $v12$ exact Python~3.12 standard-library scripts with zero floats and zero true division across $21{,}930{,}490$ grid entries ($36$ centibit thresholds, $3{,}649$ heights, $1{,}202$ shapes), verifies \code{verification.txt} byte for byte, and terminates with \code{EXACT\_DIFF\_ZERO}.
-\end{itemize}
-A companion note \code{lean.md} inside \code{koala\_v12} outlines a proposed $15$-file Lean~4 formalization blueprint for the $v12$ moving-evaluation, variational-flow, paired-rank, and degree-$9$ theorems; those modules remain uncompiled design specifications, kept strictly separate from the $704$ kernel-checked Tier~I modules in Table~\ref{tab:lean-map}.
 
 \FloatBarrier
 \bibliographystyle{alpha}
